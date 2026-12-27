@@ -1123,3 +1123,80 @@ div.searchFormLineModeElementLabel {
   text-decoration: none !important;
 }
 
+/* --- 11e. Replace remaining default CA teal/cyan (Next/Previous, links, hover) --- */
+#leftNav .resultLink,
+#leftNav .resultLink:hover,
+#leftNav h2 a:hover,
+#leftNav h3 a:hover,
+#leftNav h4 a:hover,
+#leftNav ul.arrow li a:hover,
+#leftNav .form-button a:hover,
+a.button,
+a.button:hover,
+div.button a,
+div.button a:hover,
+.unit a:hover,
+.paging a,
+.searchNav a,
+a.link {
+  color: var(--ca-brand-primary) !important;
+}
+
+#leftNav h3.nextPrevious {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: auto !important;
+  min-height: 40px !important;
+  gap: var(--ca-space-2);
+  padding: var(--ca-space-1) 0 !important;
+  font-family: var(--ca-font-sans) !important;
+}
+
+#leftNav h3.nextPrevious a.prev,
+#leftNav h3.nextPrevious a.next,
+#leftNav h3.nextPrevious span.prev,
+#leftNav h3.nextPrevious span.next {
+  float: none !important;
+  width: auto !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: var(--ca-space-1) var(--ca-space-2) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-brand-primary) !important;
+  border: 1px solid var(--ca-brand-soft-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  text-decoration: none !important;
+}
+
+#leftNav h3.nextPrevious a.prev:hover,
+#leftNav h3.nextPrevious a.next:hover {
+  background-color: var(--ca-brand-primary) !important;
+  color: var(--ca-text-inverse) !important;
+  border-color: var(--ca-brand-primary) !important;
+}
+
+#leftNav h3.nextPrevious a.prev:hover .caIcon,
+#leftNav h3.nextPrevious a.next:hover .caIcon {
+  color: var(--ca-text-inverse) !important;
+}
+
+#leftNav h3.nextPrevious span.prev,
+#leftNav h3.nextPrevious span.next {
+  background-color: var(--ca-surface-alt) !important;
+  color: var(--ca-text-muted) !important;
+  border-color: var(--ca-border) !important;
+  opacity: 0.6;
+}
+
+#leftNav .resultCount {
+  padding-top: 0 !important;
+  width: auto !important;
+  font-size: var(--ca-font-size-xs) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+}
+
