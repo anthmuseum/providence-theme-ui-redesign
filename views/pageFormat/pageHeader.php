@@ -27,10 +27,12 @@ $window_title = strip_tags($window_title);
 	print MetaTagManager::getHTML();
 
 	if ($tokens_css_url_path = $this->request->getUrlPathForThemeFile("css/tokens.css")) {
-		print "<link rel='stylesheet' href='{$tokens_css_url_path}' type='text/css' media='screen' />\n";
+		$tokens_ver = ($p = $this->request->getDirectoryPathForThemeFile("css/tokens.css")) ? @filemtime($p) : time();
+		print "<link rel='stylesheet' href='{$tokens_css_url_path}?v={$tokens_ver}' type='text/css' media='screen' />\n";
 	}
 	if ($local_css_url_path = $this->request->getUrlPathForThemeFile("css/local.css")) {
-		print "<link rel='stylesheet' href='{$local_css_url_path}' type='text/css' media='screen' />\n";
+		$local_ver = ($p = $this->request->getDirectoryPathForThemeFile("css/local.css")) ? @filemtime($p) : time();
+		print "<link rel='stylesheet' href='{$local_css_url_path}?v={$local_ver}' type='text/css' media='screen' />\n";
 	}
 ?>
 		<script type="text/javascript">
