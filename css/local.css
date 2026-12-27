@@ -1092,19 +1092,21 @@ ul.sf-menu ul:empty {
   }
 }
 
-/* --- 11d. Contemporary bold .formLabel (no underline) --- */
+/* --- 11d. Contemporary bold .formLabel (no underline or bottom border) --- */
 .formLabel,
 .formLabelPlain,
 div.formLabel,
 span.formLabel,
+.objectFullText .formLabel,
 .formLabel a,
 .formLabelPlain a,
 div.searchFormLineModeElementLabel {
   font-family: var(--ca-font-sans) !important;
   font-size: var(--ca-font-size-sm) !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   color: var(--ca-text) !important;
   text-decoration: none !important;
+  border-bottom: none !important;
   line-height: 1.4 !important;
 }
 
