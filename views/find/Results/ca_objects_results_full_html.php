@@ -77,19 +77,29 @@ $item_count = 0;
 		print "<div class='objectFullTextTitle'>" . caEditorLink( $this->request, implode( "<br/>", $labels ), '',
 				'ca_objects', $object_id, array() ) . "</div>";
 
-		// Output configured fields in display
+		// Output configured fields in display as a clean 30/70 key-value table (hiding empty values)
+		$rows_html = '';
 		foreach ( $display_list as $placement_id => $info ) {
 			if ( in_array( $info['bundle_name'], [ 'ca_objects.preferred_labels', 'ca_object_labels.name' ] ) ) {
 				continue;
 			}
-			if ( ($display_text = $t_display->getDisplayValue( $result,
-					( $placement_id > 0 ) ? $placement_id : $info['bundle_name'],
-					array_merge( array( 'request' => $this->request ),
-						is_array( $info['settings'] ) ? $info['settings'] : array() ) )
-			     ) || (bool)$t_display->getSetting('show_empty_values') ) {
-				print "<div class='objectFullTextTextBlock'><span class='formLabel'>" . $info['display'] . "</span>: "
-				      . $display_text . "</div>\n";
+			$display_text = $t_display->getDisplayValue(
+				$result,
+				( $placement_id > 0 ) ? $placement_id : $info['bundle_name'],
+				array_merge(
+					array( 'request' => $this->request ),
+					is_array( $info['settings'] ) ? $info['settings'] : array()
+				)
+			);
+			if ( trim( strip_tags( (string) $display_text ) ) !== '' ) {
+				$rows_html .= "<tr><th scope='row' class='objectFullMetaLabel'>"
+				              . htmlspecialchars( $info['display'], ENT_QUOTES, 'UTF-8' )
+				              . "</th><td class='objectFullMetaValue'>"
+				              . $display_text . "</td></tr>\n";
 			}
+		}
+		if ( $rows_html !== '' ) {
+			print "<table class='objectFullMeta'><tbody>\n{$rows_html}</tbody></table>\n";
 		}
 
 		print "</div><!-- END objectFullText -->";

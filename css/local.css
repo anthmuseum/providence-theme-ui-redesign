@@ -1376,3 +1376,68 @@ div.searchResultDesc .searchResultDescHeading {
   color: var(--ca-brand-primary) !important;
   font-weight: 600 !important;
 }
+
+/* ==========================================================================
+ * 12. Round 3 Polish: 30/70 Object Metadata Table & 1rem Typography Floor
+ * ========================================================================== */
+table.objectFullMeta {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed;
+  margin: var(--ca-space-2) 0 var(--ca-space-4) 0 !important;
+}
+
+table.objectFullMeta tr {
+  border-bottom: 1px solid var(--ca-border);
+}
+
+table.objectFullMeta tr:last-child {
+  border-bottom: none;
+}
+
+table.objectFullMeta th.objectFullMetaLabel {
+  width: 30% !important;
+  padding: var(--ca-space-2) var(--ca-space-3) var(--ca-space-2) 0 !important;
+  text-align: right !important;
+  vertical-align: top !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  font-weight: 700 !important;
+  color: var(--ca-text) !important;
+  line-height: 1.45 !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
+}
+
+table.objectFullMeta td.objectFullMetaValue {
+  width: 70% !important;
+  padding: var(--ca-space-2) 0 var(--ca-space-2) var(--ca-space-3) !important;
+  text-align: left !important;
+  vertical-align: top !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  font-weight: 400 !important;
+  color: var(--ca-text) !important;
+  line-height: 1.5 !important;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  table.objectFullMeta,
+  table.objectFullMeta tbody,
+  table.objectFullMeta tr,
+  table.objectFullMeta th.objectFullMetaLabel,
+  table.objectFullMeta td.objectFullMetaValue {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  table.objectFullMeta th.objectFullMetaLabel {
+    padding: var(--ca-space-2) 0 0 0 !important;
+  }
+
+  table.objectFullMeta td.objectFullMetaValue {
+    padding: 0 0 var(--ca-space-2) 0 !important;
+  }
+}
