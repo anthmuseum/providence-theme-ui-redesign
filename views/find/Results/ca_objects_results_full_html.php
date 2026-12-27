@@ -48,7 +48,8 @@ $item_count = 0;
 		$checkbox_html
 		           = "<input type='checkbox' name='add_to_set_ids' value='{$object_id}' class='addItemToSetControl addItemToSetControlInThumbnails' />";
 
-		if ( is_array( $tmp ) && sizeof( $tmp ) ) {
+		$has_media = is_array( $tmp ) && sizeof( $tmp );
+		if ( $has_media ) {
 			print "<div class='objectFullImageContainer'>";
 			print $checkbox_html;
 			?>
@@ -64,18 +65,15 @@ $item_count = 0;
 			      . "\"); return false;' >" . _t( "Quick Look" ) . "</a></div>";
 
 			print "</div>";
-		} else {
-
-			print "<div class='objectFullImageContainer noMedia'>";
-			print $checkbox_html;
-			print "</div>";
 		}
 
 		print "<div class='objectFullText'>";
 
 		$labels = $result->getDisplayLabels( $this->request );
-		print "<div class='objectFullTextTitle'>" . caEditorLink( $this->request, implode( "<br/>", $labels ), '',
-				'ca_objects', $object_id, array() ) . "</div>";
+		print "<div class='objectFullTextTitle'>"
+		      . ( ! $has_media ? $checkbox_html . ' ' : '' )
+		      . caEditorLink( $this->request, implode( "<br/>", $labels ), '', 'ca_objects', $object_id, array() )
+		      . "</div>";
 
 		// Output configured fields in display as a clean 30/70 key-value table (hiding empty values)
 		$rows_html = '';
