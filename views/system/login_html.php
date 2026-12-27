@@ -31,7 +31,7 @@
 		<main class="ca-login-page">
 			<div id="loginBox">
 				<div class="ca-login-logo">
-					<?= caGetDefaultLogo(); ?>
+					<img src="<?= $this->request->getUrlPathForThemeFile('graphics/logos/uw-logo-centre-stack-rgb-black.png'); ?>" alt="<?php _p('The University of Winnipeg'); ?>" />
 				</div>
 				<h1 id="systemTitle">
 					<?= $this->request->config->get("app_display_name"); ?>

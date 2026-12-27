@@ -8,7 +8,7 @@
 <header id="topNavContainer">
 	<nav id="topNav" aria-label="<?php _p('Primary navigation'); ?>">
 		<div class="roundedNav">
-			<div id="logo" onclick="document.location='<?= $this->request->getBaseUrlPath().'/'; ?>';"><?= caGetMenuBarLogo(); ?></div>
+			<div id="logo" onclick="document.location='<?= $this->request->getBaseUrlPath().'/'; ?>';"><img src="<?= $this->request->getUrlPathForThemeFile('graphics/logos/uw-logo-horiz-rgb-black.png'); ?>" alt="<?php _p('The University of Winnipeg'); ?>" /></div>
 <?php
 		if ($this->request->isLoggedIn()) {
 ?>
