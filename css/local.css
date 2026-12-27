@@ -1046,3 +1046,49 @@ a.inline-button-small i {
   color: var(--ca-danger) !important;
 }
 
+/* --- 11c. Superfish dropdown arrows & empty mobile submenus --- */
+ul.sf-menu .sf-sub-indicator,
+ul.sf-menu li a.sf-with-ul .sf-sub-indicator,
+ul.sf-menu li ul li a.sf-with-ul .sf-sub-indicator {
+  display: none !important;
+  background: none !important;
+}
+
+/* Only show a crisp CSS chevron when a submenu actually contains <li> items */
+ul.sf-menu li:has(> ul > li) > a::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-15%);
+  opacity: 0.75;
+}
+
+ul.sf-menu ul:empty {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  ul.sf-menu ul {
+    display: none !important;
+  }
+
+  ul.sf-menu li.sfHover > ul:has(> li),
+  ul.sf-menu li:focus-within > ul:has(> li) {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-left: 2px solid var(--ca-brand-soft-border) !important;
+    margin-left: var(--ca-space-3) !important;
+    padding: var(--ca-space-1) 0 !important;
+  }
+
+  ul.sf-menu ul li a.sf-with-ul {
+    cursor: pointer !important;
+  }
+}
+
