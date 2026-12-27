@@ -1092,3 +1092,34 @@ ul.sf-menu ul:empty {
   }
 }
 
+/* --- 11d. Contemporary bold .formLabel (no underline) --- */
+.formLabel,
+.formLabelPlain,
+div.formLabel,
+span.formLabel,
+.formLabel a,
+.formLabelPlain a,
+div.searchFormLineModeElementLabel {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+  text-decoration: none !important;
+  line-height: 1.4 !important;
+}
+
+.formLabel a:hover,
+.formLabelPlain a:hover {
+  color: var(--ca-brand-primary) !important;
+  text-decoration: underline !important;
+}
+
+.formLabelSubtext,
+.searchFormLineModeElementSubLabel {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-xs) !important;
+  font-weight: 400 !important;
+  color: var(--ca-text-muted) !important;
+  text-decoration: none !important;
+}
+
