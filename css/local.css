@@ -886,3 +886,132 @@ div.summaryData div.unit b,
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+ * 11. Round 2 Polish: Live Theme Feedback Fixes
+ * ========================================================================== */
+
+/* --- 11a. Search form & control-box (prevent tall layout & clipped Save/Reset) --- */
+div.control-box {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ca-space-2) var(--ca-space-3) !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: var(--ca-space-3) !important;
+  margin-bottom: var(--ca-space-3) !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  overflow: visible !important;
+  text-align: left !important;
+}
+
+div.control-box-left-content,
+div.control-box-middle-content,
+div.control-box-right-content {
+  float: none !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+}
+
+div.control-box-left-content {
+  flex: 1 1 280px;
+}
+
+div.control-box-right-content {
+  flex: 0 0 auto;
+  margin-left: auto !important;
+}
+
+div.simple-search-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ca-space-2);
+  width: 100%;
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+}
+
+div.simple-search-box input#BasicSearchInput {
+  flex: 1 1 220px;
+  width: auto !important;
+  max-width: 100%;
+  min-height: 36px;
+}
+
+/* Remove line break spacing inside search control box */
+div.control-box-left-content br {
+  display: none;
+}
+
+/* Fix Save/Reset/Search buttons inside control-box (override base.css transparent reset) */
+.control-box a.form-button,
+.control-box span.form-button,
+.control-box del.form-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.control-box a.form-button span,
+.control-box span.form-button button,
+.control-box span.form-button input,
+.control-box del.form-button span {
+  background-color: var(--ca-brand-primary) !important;
+  color: var(--ca-text-inverse) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--ca-space-1) !important;
+  padding: 0.45rem 0.9rem !important;
+  min-height: 36px !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+}
+
+.control-box a.form-button:hover span,
+.control-box span.form-button:hover button,
+.control-box span.form-button:hover input {
+  background-color: var(--ca-brand-primary-hover) !important;
+}
+
+/* Secondary Save / Reset / inline-button-small controls */
+a.inline-button-small {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--ca-space-1) !important;
+  font-size: var(--ca-font-size-xs) !important;
+  font-weight: 600 !important;
+  color: var(--ca-brand-primary) !important;
+  background: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  padding: 0.35rem 0.7rem !important;
+  min-height: 32px;
+  text-decoration: none !important;
+}
+
+a.inline-button-small:hover {
+  background: var(--ca-brand-soft) !important;
+  border-color: var(--ca-brand-primary) !important;
+  color: var(--ca-brand-primary-hover) !important;
+}
+
+/* Ensure search form container never clips Save/Reset buttons at bottom */
+#caAdvancedSearchForm,
+form#BasicSearchForm,
+div.searchFormLineModeContainer {
+  height: auto !important;
+  overflow: visible !important;
+  padding-bottom: var(--ca-space-2);
+}
+
