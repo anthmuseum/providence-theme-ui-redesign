@@ -1015,3 +1015,34 @@ div.searchFormLineModeContainer {
   padding-bottom: var(--ca-space-2);
 }
 
+/* --- 11b. Icons match theme palette inside buttons & globally --- */
+.caIcon {
+  color: var(--ca-text) !important;
+}
+
+.caIcon:hover,
+a:hover .caIcon {
+  color: var(--ca-brand-primary) !important;
+}
+
+a.form-button .caIcon,
+a.form-button i,
+span.form-button .caIcon,
+span.form-button i,
+button.caButton .caIcon,
+button.caButton i,
+.control-box a.form-button .caIcon,
+.control-box a.form-button i {
+  color: var(--ca-text-inverse) !important;
+}
+
+a.inline-button-small .caIcon,
+a.inline-button-small i {
+  color: var(--ca-brand-primary) !important;
+}
+
+.caIcon.deleteIcon:hover,
+.caIconRed {
+  color: var(--ca-danger) !important;
+}
+
