@@ -576,7 +576,17 @@ table.listtable th,
 table.listtable td {
   padding: var(--ca-space-2) var(--ca-space-3) !important;
   border-bottom: 1px solid var(--ca-border) !important;
-  vertical-align: middle;
+  vertical-align: top;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.45 !important;
+  color: var(--ca-text) !important;
+}
+
+/* Remove nested vertical scrollbars inside search result cells */
+table.listtable td > div,
+div.scrollingResults table td > div {
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 table.listtable th {
@@ -584,6 +594,7 @@ table.listtable th {
   color: var(--ca-text) !important;
   font-weight: 600 !important;
   text-align: left;
+  white-space: nowrap;
 }
 
 table.listtable tbody tr:hover {
@@ -595,6 +606,78 @@ table.listtable tbody tr:hover {
 #resultBox {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Dashboard "EDIT DASHBOARD" button & Record Summary / Inspector polish */
+#dashboardControls a,
+.dashboardEditButton,
+a.dashboardEditLink {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 36px !important;
+  padding: var(--ca-space-1) var(--ca-space-3) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-brand-primary) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  background: var(--ca-surface) !important;
+  text-decoration: none !important;
+}
+
+#dashboardControls a:hover,
+.dashboardEditButton:hover,
+a.dashboardEditLink:hover {
+  background: var(--ca-brand-soft) !important;
+  border-color: var(--ca-brand-primary) !important;
+}
+
+/* Readable sizing & WCAG contrast for Inspector & Summary views */
+#leftNav h3,
+#leftNav h4 {
+  font-size: var(--ca-font-size-xs) !important;
+  line-height: 1.45 !important;
+  color: var(--ca-text) !important;
+}
+
+#leftNav ul.arrow li a,
+#leftNav ul.arrow li span {
+  min-height: 34px;
+  display: flex !important;
+  align-items: center;
+}
+
+#leftNav ul.arrow li.sf-menu-selected a,
+#leftNav ul.arrow li a.active {
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-brand-primary) !important;
+  border-left: 3px solid var(--ca-brand-accent) !important;
+}
+
+#leftNav h3.nextPrevious a,
+#leftNav h3.nextPrevious span {
+  min-width: 34px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summaryData,
+table.summaryData,
+.summaryData td,
+.summaryData div.unit {
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.5 !important;
+  color: var(--ca-text) !important;
+}
+
+.summaryData span.metaTitle,
+div.summaryData div.unit b,
+.unit .heading {
+  font-size: var(--ca-font-size-xs) !important;
+  letter-spacing: 0.03em;
+  color: var(--ca-text-muted) !important;
 }
 
 /* --------------------------------------------------------------------------
