@@ -45,13 +45,13 @@
   --ca-font-display: var(--ca-font-sans);
   --ca-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --ca-font-size-xs: 0.785rem;   /* ~11.8px */
-  --ca-font-size-sm: 0.875rem;   /* ~13.1px */
+  --ca-font-size-xs: 1rem;       /* Floor: no text smaller than 1rem */
+  --ca-font-size-sm: 1rem;       /* Floor: no text smaller than 1rem */
   --ca-font-size-base: 15px;     /* Readable backend density without crowding */
   --ca-font-size-md: 1rem;
-  --ca-font-size-lg: 1.15rem;
-  --ca-font-size-xl: 1.35rem;
-  --ca-font-size-2xl: 1.65rem;
+  --ca-font-size-lg: 1.2rem;
+  --ca-font-size-xl: 1.4rem;
+  --ca-font-size-2xl: 1.7rem;
   --ca-line-height: 1.5;
 
   /* --- Spacing & Radii --- */
