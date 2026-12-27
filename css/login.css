@@ -20,12 +20,30 @@ html, body {
   background: linear-gradient(180deg, var(--ca-bg-page) 0%, #ebe8e5 100%);
 }
 
-body > div[align="center"] {
+body > div[align="center"],
+main.ca-login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--ca-space-4);
+}
+
+.ca-login-logo {
+  text-align: center;
+}
+
+.ca-password-field {
+  position: relative;
+}
+
+.loginFormElement label {
+  display: block;
+  margin-bottom: var(--ca-space-1);
+}
+
+h1#systemTitle {
+  margin: 0;
 }
 
 a, a:link, a:visited {
@@ -181,6 +199,7 @@ del.form-button {
   text-decoration: none;
 }
 
+button.ca-login-submit-btn,
 a.form-button span,
 span.form-button button,
 span.form-button input,
@@ -204,12 +223,14 @@ del.form-button span {
   transition: background-color 0.15s ease;
 }
 
+button.ca-login-submit-btn:hover,
 a.form-button:hover span,
 span.form-button:hover button,
 span.form-button:hover input {
   background-color: var(--ca-brand-primary-hover);
 }
 
+button.ca-login-submit-btn:focus-visible,
 a.form-button:focus-visible span,
 span.form-button:focus-visible button {
   outline: var(--ca-focus-outline);
