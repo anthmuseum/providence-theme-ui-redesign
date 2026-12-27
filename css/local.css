@@ -1200,3 +1200,82 @@ a.link {
   color: var(--ca-text) !important;
 }
 
+/* --- 11f. Object list results: larger rounded thumbnails, left-aligned metadata --- */
+.objectFullImageContainer {
+  float: none !important;
+  clear: both !important;
+  width: auto !important;
+  max-width: 280px !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 0 var(--ca-space-3) 0 !important;
+  text-align: left !important;
+  position: relative;
+}
+
+.objectFullImageContainer img,
+.objectThumbnailsImageContainer img {
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-sm) !important;
+  border: 1px solid var(--ca-border) !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.objectFullImageContainer img {
+  min-width: 160px;
+  max-height: 260px;
+  object-fit: cover;
+}
+
+.objectFullImageContainer.noMedia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px !important;
+  height: 90px !important;
+  background: var(--ca-surface-alt);
+  border: 1px dashed var(--ca-border-strong);
+  border-radius: var(--ca-radius-md);
+}
+
+.objectFullText {
+  float: none !important;
+  width: 100% !important;
+  margin: 0 0 var(--ca-space-4) 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+.objectFullTextTitle {
+  font-size: var(--ca-font-size-md) !important;
+  font-weight: 700 !important;
+  margin-bottom: var(--ca-space-2) !important;
+  text-align: left !important;
+}
+
+.objectFullTextTitle a {
+  color: var(--ca-brand-primary) !important;
+  text-decoration: none !important;
+}
+
+.objectFullTextTitle a:hover {
+  text-decoration: underline !important;
+}
+
+.objectFullTextTextBlock {
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.5 !important;
+  margin-bottom: var(--ca-space-1) !important;
+  text-align: left !important;
+  color: var(--ca-text) !important;
+}
+
+.thumbCaption {
+  font-size: var(--ca-font-size-xs) !important;
+  line-height: 1.4 !important;
+  color: var(--ca-text) !important;
+  margin-top: var(--ca-space-2) !important;
+}
+
