@@ -1,0 +1,252 @@
+/* ==========================================================================
+ * CollectiveAccess Providence - ui-redesign
+ * Responsive, Accessible Login Stylesheet (UWinnipeg Brand Palette)
+ * ========================================================================== */
+
+@import url("tokens.css");
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--ca-font-sans);
+  font-size: var(--ca-font-size-base);
+  line-height: var(--ca-line-height);
+  color: var(--ca-text);
+  background: linear-gradient(180deg, var(--ca-bg-page) 0%, #ebe8e5 100%);
+}
+
+body > div[align="center"] {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ca-space-4);
+}
+
+a, a:link, a:visited {
+  color: var(--ca-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--ca-brand-primary-hover);
+}
+
+#loginBox {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: var(--ca-space-6) var(--ca-space-5) var(--ca-space-5);
+  background-color: var(--ca-surface);
+  border: 1px solid var(--ca-border);
+  border-top: 5px solid var(--ca-brand-accent);
+  border-radius: var(--ca-radius-lg);
+  box-shadow: var(--ca-shadow-lg);
+  text-align: left;
+  position: relative;
+}
+
+#loginBox img,
+#loginBox svg {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#systemTitle {
+  padding: var(--ca-space-4) 0 var(--ca-space-3);
+  font-family: var(--ca-font-display);
+  font-size: var(--ca-font-size-lg);
+  font-weight: 700;
+  color: var(--ca-text);
+  text-align: center;
+}
+
+.notificationContent {
+  width: 100%;
+  margin: var(--ca-space-3) 0 0;
+  padding: var(--ca-space-3);
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+  color: var(--ca-danger);
+  background: var(--ca-brand-soft);
+  border: 1px solid var(--ca-brand-soft-border);
+  border-radius: var(--ca-radius-sm);
+  text-align: center;
+}
+
+.smallContent {
+  font-size: var(--ca-font-size-sm);
+  line-height: 1.5;
+  text-align: left;
+  margin: var(--ca-space-4) 0;
+  color: var(--ca-text);
+}
+
+#loginForm {
+  padding: 0;
+  text-align: left;
+}
+
+.loginFormElement {
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: var(--ca-space-4);
+  color: var(--ca-text);
+  position: relative;
+}
+
+.loginFormElementNote {
+  font-size: var(--ca-font-size-xs);
+  line-height: 1.4;
+  color: var(--ca-text-muted);
+  margin-top: var(--ca-space-1);
+}
+
+#loginForm form input[type="text"],
+#loginForm form input[type="password"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--ca-space-1);
+  padding: 0.6rem 2.75rem 0.6rem 0.75rem;
+  font-family: var(--ca-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ca-text);
+  background: var(--ca-surface);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#loginForm form input[type="text"]:focus,
+#loginForm form input[type="password"]:focus {
+  outline: var(--ca-focus-outline);
+  outline-offset: 1px;
+  border-color: var(--ca-brand-primary);
+  box-shadow: var(--ca-focus-ring);
+}
+
+button.passwordView,
+#passwordView {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--ca-radius-sm);
+  color: var(--ca-text-muted);
+  cursor: pointer;
+}
+
+button.passwordView:hover,
+#passwordView:hover {
+  background: var(--ca-surface-hover);
+  color: var(--ca-brand-primary);
+}
+
+button.passwordView:focus-visible,
+#passwordView:focus-visible {
+  outline: var(--ca-focus-outline);
+  box-shadow: var(--ca-focus-ring);
+}
+
+.loginSubmitButton {
+  padding-top: var(--ca-space-2);
+}
+
+a.form-button,
+span.form-button,
+del.form-button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-decoration: none;
+}
+
+a.form-button span,
+span.form-button button,
+span.form-button input,
+del.form-button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ca-space-2);
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--ca-font-sans);
+  font-size: 1rem !important;
+  font-weight: 600;
+  color: var(--ca-text-inverse);
+  background-color: var(--ca-brand-primary);
+  border: none;
+  border-radius: var(--ca-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+a.form-button:hover span,
+span.form-button:hover button,
+span.form-button:hover input {
+  background-color: var(--ca-brand-primary-hover);
+}
+
+a.form-button:focus-visible span,
+span.form-button:focus-visible button {
+  outline: var(--ca-focus-outline);
+  outline-offset: 2px;
+  box-shadow: var(--ca-focus-ring);
+}
+
+#forgotLink {
+  position: static;
+  margin-top: var(--ca-space-4);
+  padding-top: var(--ca-space-3);
+  border-top: 1px solid var(--ca-border);
+  text-align: center;
+  font-size: var(--ca-font-size-sm);
+}
+
+#forgotLink a {
+  color: var(--ca-brand-primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0;
+}
+
+#forgotLink a:hover {
+  text-decoration: underline;
+}
+
+.loginAgainLink {
+  font-size: var(--ca-font-size-sm);
+}
+
+@media (max-width: 480px) {
+  body > div[align="center"] {
+    padding: var(--ca-space-3);
+  }
+
+  #loginBox {
+    padding: var(--ca-space-5) var(--ca-space-4) var(--ca-space-4);
+  }
+}

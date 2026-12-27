@@ -1,0 +1,97 @@
+<script type="text/javascript">
+	jQuery(document).ready(function() {
+		caResizeSideNav();
+		jQuery("#leftNav").on("click", caResizeSideNav);
+		jQuery(window).on("resize", caResizeSideNav);
+
+		jQuery("#caMobileSidebarToggle").on("click", function() {
+			var $nav = jQuery("#leftNav");
+			var isOpen = $nav.toggleClass("is-open").hasClass("is-open");
+			jQuery("#caSidebarBackdrop").toggleClass("is-open", isOpen);
+			jQuery(this).attr("aria-expanded", isOpen ? "true" : "false");
+		});
+		jQuery("#caSidebarBackdrop").on("click", function() {
+			jQuery("#leftNav").removeClass("is-open");
+			jQuery(this).removeClass("is-open");
+			jQuery("#caMobileSidebarToggle").attr("aria-expanded", "false");
+		});
+		jQuery(document).on("keydown", function(e) {
+			if (e.key === "Escape" && jQuery("#leftNav").hasClass("is-open")) {
+				jQuery("#leftNav").removeClass("is-open");
+				jQuery("#caSidebarBackdrop").removeClass("is-open");
+				jQuery("#caMobileSidebarToggle").attr("aria-expanded", "false").focus();
+			}
+		});
+	});
+	function caResizeSideNav() {
+		// Let CSS handle fluid height on tablet/mobile breakpoints
+		if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
+			jQuery("#leftNavSidebar").css("height", "auto");
+			return;
+		}
+		jQuery("#leftNavSidebar").css("height", "auto");
+	}
+</script>
+<?php
+	# --- when viewing dashboard have content area of page extend full width - do not show left nav column
+	if(!in_array($this->request->getController(), array("Dashboard", "Auth"))){
+?>
+<div>
+<div id="caSidebarBackdrop" class="ca-sidebar-backdrop" aria-hidden="true"></div>
+<aside id="leftNav" aria-label="<?php _p('Section navigation and inspector'); ?>">
+<?php
+	if ($this->request->isLoggedIn()) {
+		if ($vs_widgets = $this->getVar('nav')->getHTMLWidgets()) {
+			print "<div id='widgets'>{$vs_widgets}</div><!-- end widgets -->";
+		}
+		print "<div id='leftNavSidebar'>".$this->getVar('nav')->getHTMLSideNav('sidebar', ['hideDisabled' => !preg_match("!^editor/!", $this->request->getModulePath())])."<div class='editorBottomPadding'><!-- empty --></div></div>";
+	}
+?>
+</aside><!-- end leftNav -->
+</div>
+<?php
+	}
+?>
+<main id="mainContent<?= (in_array($this->request->getController(), array("Dashboard", "Auth"))) ? "Full" : ""; ?>">
+<?php
+	if(!in_array($this->request->getController(), array("Dashboard", "Auth"))){
+?>
+<button type="button" id="caMobileSidebarToggle" class="ca-mobile-sidebar-toggle" aria-expanded="false" aria-controls="leftNav">
+	<span aria-hidden="true">&#9776;</span> <?php _p('Sidebar / Tools'); ?>
+</button>
+<?php
+	}
+?>
+<?php
+	if ($this->request->isLoggedIn() && ($this->request->user->getPreference('ui_show_breadcrumbs') == 1)) {
+		if (trim($vs_trail = join('<img src="'.$this->request->getUrlPathForThemeFile('graphics/arrows/breadcrumb.png') .'" alt="">', $va_breadcrumb = $this->getVar('nav')->getDestinationAsBreadCrumbTrail()))) {
+?>
+<nav class='navBreadCrumbContainer' aria-label="<?php _p('Breadcrumb'); ?>">
+	<div class='navBreadCrumbs'>
+<?php
+	$count = count($va_breadcrumb);
+	$i=1;
+	print '<div class="crumb"><div class="crumbtext navBreadCrumbLabel">'._t('Current location').'</div><img src="'.$this->request->getUrlPathForThemeFile('graphics/arrows/breadcrumbloc.png') .'" width="16" height="19" border="0" alt=""></div>';
+	foreach ($va_breadcrumb as $crumb) {
+		if ($i == $count) {
+			print '<div class="lastcrumb"><div class="crumbtext" aria-current="page">'.caUcFirstUTF8Safe($crumb).'</div><img src="'.$this->request->getUrlPathForThemeFile('graphics/arrows/breadcrumb.png') .'" width="16" height="19" border="0" alt=""></div>';
+		} else {
+			print '<div class="crumb"><div class="crumbtext">'.caUcFirstUTF8Safe($crumb).'</div><img src="'.$this->request->getUrlPathForThemeFile('graphics/arrows/breadcrumb.png') .'" width="16" height="19" border="0" alt=""></div>';
+			$i++;
+		}
+	}
+	if (substr($this->request->getModulePath(), 0, 7) == 'editor/') {
+		print "<div class='expandCollapse'>";
+		print "<div style='padding: 5px; text-align: center;'><a href='#' id='expandAll' aria-label='"._t('Expand all metadata elements')."' onclick='caBundleVisibilityManager.open(); return false;' style='margin-right: 5px;'>".caNavIcon(__CA_NAV_ICON_DOWN__, '12px')."</a> ";
+		print "<a href='#' id='collapseAll' aria-label='"._t('Collapse all metadata elements')."' onclick='caBundleVisibilityManager.close(); return false;'>".caNavIcon(__CA_NAV_ICON_UP__, '12px')."</a></div>";
+		print "</div><!-- end expandCollapse-->";
+
+			TooltipManager::add('#expandAll', _t("Expand all metadata elements"));
+			TooltipManager::add('#collapseAll', _t("Collapse all metadata elements"));
+	}
+?>
+	</div><!-- end navBreadCrumbs-->
+</nav><!-- end navBreadCrumbContainer -->
+<?php
+		}
+	}

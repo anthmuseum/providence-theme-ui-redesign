@@ -1,0 +1,805 @@
+/* ==========================================================================
+ * CollectiveAccess Providence - ui-redesign
+ * Responsive, Accessible Backend Stylesheet
+ * Loaded after themes/default/css/base.css via pageHeader.php
+ * ========================================================================== */
+
+@import url("tokens.css");
+
+/* --------------------------------------------------------------------------
+ * 1. Base & Box-Sizing Reset (overrides base.css forced content-box)
+ * -------------------------------------------------------------------------- */
+html {
+  box-sizing: border-box !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-base) !important;
+  line-height: var(--ca-line-height) !important;
+  color: var(--ca-text) !important;
+  background-color: var(--ca-bg-page) !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+/* Preserve content-box for legacy widgets that explicitly rely on it */
+.ui-resizable-handle,
+.leaflet-container,
+.leaflet-container * {
+  box-sizing: content-box !important;
+}
+
+body#providenceApp {
+  font-family: var(--ca-font-sans) !important;
+  font-size: 1rem !important;
+  line-height: var(--ca-line-height) !important;
+  color: var(--ca-text) !important;
+  background-color: var(--ca-bg-page) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  text-align: left;
+}
+
+/* Keep React Media Uploader & Bootstrap modals isolated nicely */
+.modal-content,
+.modal-content * {
+  font-family: var(--ca-font-sans);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Typography & Accessible Links / Focus States
+ * -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.title, .subTitle {
+  font-family: var(--ca-font-display) !important;
+  color: var(--ca-text) !important;
+  line-height: 1.3;
+}
+
+.title {
+  font-size: var(--ca-font-size-xl) !important;
+  font-weight: 700 !important;
+  margin-bottom: var(--ca-space-3);
+}
+
+.subTitle {
+  font-size: var(--ca-font-size-lg) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--ca-border) !important;
+  padding: var(--ca-space-2) 0 !important;
+  margin-bottom: var(--ca-space-3) !important;
+}
+
+h5 {
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text-muted) !important;
+}
+
+a, a:link, a:visited {
+  color: var(--ca-brand-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--ca-brand-primary-hover);
+}
+
+/* Visible, high-contrast keyboard focus across interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--ca-focus-outline) !important;
+  outline-offset: 2px !important;
+  box-shadow: var(--ca-focus-ring) !important;
+}
+
+/* Screen-reader only helper & skip link */
+.ca-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 40000;
+  padding: var(--ca-space-3) var(--ca-space-4);
+  background: var(--ca-brand-primary);
+  color: var(--ca-text-inverse) !important;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--ca-radius-md) 0;
+}
+
+.ca-skip-link:focus {
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Top Navigation Bar (Fluid, Branded, Sticky)
+ * -------------------------------------------------------------------------- */
+#topNavContainer {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 10000 !important;
+}
+
+#topNav {
+  position: relative !important;
+  width: 100% !important;
+  min-height: var(--ca-topbar-height) !important;
+  height: auto !important;
+  background-color: var(--ca-surface) !important;
+  border-top: 4px solid var(--ca-brand-accent) !important;
+  border-bottom: 1px solid var(--ca-border) !important;
+  box-shadow: var(--ca-shadow-sm) !important;
+  color: var(--ca-text) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+}
+
+.roundedNav {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: var(--ca-content-max-width) !important;
+  height: auto !important;
+  min-height: calc(var(--ca-topbar-height) - 4px) !important;
+  margin: 0 auto !important;
+  padding: var(--ca-space-2) var(--ca-space-4) !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: var(--ca-space-3) !important;
+}
+
+#logo {
+  float: none !important;
+  height: auto !important;
+  max-height: 44px;
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto;
+}
+
+#logo img,
+#logo svg {
+  max-height: 38px !important;
+  width: auto !important;
+  margin-top: 0 !important;
+}
+
+#navWrapper {
+  float: none !important;
+  left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: var(--ca-space-3) !important;
+  margin-left: auto;
+}
+
+/* Mobile menu toggle button (hidden on desktop) */
+.ca-mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ca-space-2);
+  min-height: var(--ca-tap-target);
+  min-width: var(--ca-tap-target);
+  padding: 0 var(--ca-space-3);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-md);
+  background: var(--ca-surface);
+  color: var(--ca-text);
+  font-family: var(--ca-font-sans);
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ca-mobile-nav-toggle:hover {
+  background: var(--ca-surface-hover);
+  border-color: var(--ca-brand-primary);
+  color: var(--ca-brand-primary);
+}
+
+/* Superfish top-level menu modernization */
+ul.sf-menu {
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 2px;
+}
+
+ul.sf-menu li {
+  background: transparent !important;
+  float: none !important;
+}
+
+ul.sf-menu > li > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 38px !important;
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  color: var(--ca-text) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+  border: none !important;
+}
+
+ul.sf-menu > li > a:hover,
+ul.sf-menu > li.sfHover > a,
+ul.sf-menu > li.sf-menu-selected > a {
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+ul.sf-menu ul {
+  background: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-md) !important;
+  padding: var(--ca-space-1) 0 !important;
+  min-width: 200px !important;
+}
+
+ul.sf-menu ul li a {
+  display: block !important;
+  padding: var(--ca-space-2) var(--ca-space-4) !important;
+  color: var(--ca-text) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  text-decoration: none !important;
+  border: none !important;
+}
+
+ul.sf-menu ul li a:hover {
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+/* Quick search bar in top nav */
+.sf-menu-search {
+  float: none !important;
+  order: 2;
+  display: flex !important;
+  align-items: center !important;
+  background: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-pill) !important;
+  padding: 2px var(--ca-space-2) 2px var(--ca-space-3) !important;
+  min-height: 36px;
+}
+
+.sf-menu-search:focus-within {
+  border-color: var(--ca-brand-primary) !important;
+  box-shadow: var(--ca-focus-ring) !important;
+  background: var(--ca-surface) !important;
+}
+
+#caQuickSearchFormText {
+  border: none !important;
+  background: transparent !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+  padding: 4px 6px !important;
+  width: 180px !important;
+  min-width: 120px;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sf-menu-search a.caQuickSearchFormSubmit,
+.sf-menu-search a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px;
+  min-height: 28px;
+  color: var(--ca-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Main Fluid Page Shell (Flexbox replaces fixed 1000px / 744px / 211px)
+ * -------------------------------------------------------------------------- */
+#main,
+#main.width {
+  width: 100% !important;
+  max-width: var(--ca-content-max-width) !important;
+  margin: 0 auto !important;
+  padding: var(--ca-space-4) !important;
+  background-color: transparent !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: var(--ca-space-4) !important;
+  position: relative !important;
+  min-height: calc(100vh - var(--ca-topbar-height) - 70px);
+}
+
+/* Direct wrapper divs from sideBar.php */
+#main > div:first-child:has(#leftNav) {
+  flex: 0 0 var(--ca-sidebar-width);
+  width: var(--ca-sidebar-width);
+}
+
+#leftNav {
+  position: sticky !important;
+  top: calc(var(--ca-topbar-height) + var(--ca-space-4)) !important;
+  width: var(--ca-sidebar-width) !important;
+  max-height: calc(100vh - var(--ca-topbar-height) - var(--ca-space-5));
+  height: auto !important;
+  overflow-y: auto !important;
+  padding: var(--ca-space-3) !important;
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-sm) !important;
+  clear: none !important;
+}
+
+#leftNav #leftNavSidebar {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#leftNav h2 a,
+#leftNav h2 span {
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+  border-right: none !important;
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  border-radius: var(--ca-radius-sm);
+}
+
+#leftNav h2 a:hover,
+#leftNav ul li a:hover {
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+#leftNav ul.arrow {
+  font-size: var(--ca-font-size-sm) !important;
+  border-top-color: var(--ca-border) !important;
+}
+
+#leftNav ul.arrow li a,
+#leftNav ul.arrow li span {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  text-transform: none !important;
+  padding: var(--ca-space-2) var(--ca-space-3) var(--ca-space-2) var(--ca-space-5) !important;
+  color: var(--ca-text) !important;
+  border-radius: var(--ca-radius-sm);
+}
+
+#leftNav ul.arrow li a:hover,
+#leftNav ul.arrow li.sf-menu-selected a {
+  color: var(--ca-brand-primary) !important;
+  background-color: var(--ca-brand-soft) !important;
+  font-weight: 600;
+}
+
+#mainContent,
+#mainContentFull {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: var(--ca-space-5) !important;
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-sm) !important;
+  min-height: 600px !important;
+}
+
+/* Breadcrumbs */
+.navBreadCrumbContainer {
+  width: 100% !important;
+  margin-bottom: var(--ca-space-4) !important;
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  background: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.navBreadCrumbs {
+  width: 100% !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ca-space-1);
+  font-size: var(--ca-font-size-xs);
+  color: var(--ca-text-muted);
+}
+
+/* Mobile sidebar toggle & backdrop (hidden on desktop) */
+.ca-mobile-sidebar-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--ca-space-2);
+  margin-bottom: var(--ca-space-3);
+  min-height: var(--ca-tap-target);
+  padding: 0 var(--ca-space-3);
+  background: var(--ca-surface);
+  color: var(--ca-text);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-md);
+  font-family: var(--ca-font-sans);
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ca-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 41, 38, 0.45);
+  z-index: 10400;
+}
+
+.ca-sidebar-backdrop.is-open {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Forms, Inputs, Selects, Buttons & Bundles (Accessible Sizing)
+ * -------------------------------------------------------------------------- */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+select,
+textarea {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.4 !important;
+  color: var(--ca-text) !important;
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  padding: 0.45rem 0.65rem !important;
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+select {
+  min-height: 36px;
+}
+
+form select {
+  padding-right: 2rem !important;
+  background-position: right 0.65rem center !important;
+}
+
+/* Primary action & form buttons */
+a.form-button span,
+span.form-button button,
+span.form-button input,
+del.form-button span,
+.form-button,
+button.caButton {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+a.form-button span,
+span.form-button button,
+span.form-button input {
+  background-color: var(--ca-brand-primary) !important;
+  color: var(--ca-text-inverse) !important;
+  padding: 0.5rem 1rem !important;
+  height: auto !important;
+  min-height: 36px;
+  line-height: 1.25 !important;
+  border: 1px solid transparent !important;
+  transition: background-color 0.15s ease;
+}
+
+a.form-button:hover span,
+span.form-button:hover button,
+span.form-button:hover input {
+  background-color: var(--ca-brand-primary-hover) !important;
+}
+
+/* Editor bundle containers */
+div.bundleContainer,
+div.attributeListItem {
+  max-width: 100% !important;
+}
+
+div.bundleLabel {
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+  margin-bottom: var(--ca-space-1);
+}
+
+div.formLabel {
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+}
+
+/* Editor floating save/cancel bar */
+div.control-box,
+div.control-box-left-content,
+div.control-box-right-content {
+  background: var(--ca-surface-alt) !important;
+  border-color: var(--ca-border) !important;
+  border-radius: var(--ca-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Tables & Search Results
+ * -------------------------------------------------------------------------- */
+.listtable,
+table.listtable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: var(--ca-font-size-sm) !important;
+}
+
+table.listtable th,
+table.listtable td {
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  border-bottom: 1px solid var(--ca-border) !important;
+  vertical-align: middle;
+}
+
+table.listtable th {
+  background: var(--ca-surface-alt) !important;
+  color: var(--ca-text) !important;
+  font-weight: 600 !important;
+  text-align: left;
+}
+
+table.listtable tbody tr:hover {
+  background: var(--ca-surface-hover) !important;
+}
+
+/* Scrollable wrapper fallback for wide tables on narrow viewports */
+.scrollingResults,
+#resultBox {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Notifications & Footer
+ * -------------------------------------------------------------------------- */
+.notification-info-box,
+.notification-warning-box,
+.notification-error-box {
+  border-radius: var(--ca-radius-md) !important;
+  padding: var(--ca-space-3) var(--ca-space-4) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.45 !important;
+}
+
+#footerContainer {
+  width: 100% !important;
+  background-color: var(--ca-surface) !important;
+  border-top: 1px solid var(--ca-border) !important;
+  margin-top: var(--ca-space-4) !important;
+  padding: var(--ca-space-3) var(--ca-space-4) !important;
+  position: static !important;
+}
+
+#footer {
+  width: 100% !important;
+  max-width: var(--ca-content-max-width) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  font-size: var(--ca-font-size-xs) !important;
+  color: var(--ca-text-muted) !important;
+  text-align: center !important;
+  line-height: 1.6 !important;
+}
+
+#footer a {
+  color: var(--ca-brand-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Tablet Breakpoint (<= 1024px)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --ca-sidebar-width: 220px;
+  }
+
+  #main,
+  #main.width {
+    padding: var(--ca-space-3) !important;
+    gap: var(--ca-space-3) !important;
+  }
+
+  #mainContent,
+  #mainContentFull {
+    padding: var(--ca-space-4) !important;
+  }
+
+  #caQuickSearchFormText {
+    width: 140px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Mobile Breakpoint (<= 768px)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --ca-font-size-base: 16px; /* Prevents iOS zoom-on-focus */
+    --ca-tap-target: 44px;
+  }
+
+  .roundedNav {
+    padding: var(--ca-space-2) var(--ca-space-3) !important;
+  }
+
+  .ca-mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  #navWrapper {
+    display: none !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding-top: var(--ca-space-2);
+    border-top: 1px solid var(--ca-border);
+    margin-left: 0;
+  }
+
+  #navWrapper.is-open {
+    display: flex !important;
+  }
+
+  .sf-menu-search {
+    order: 0;
+    width: 100%;
+    min-height: var(--ca-tap-target);
+  }
+
+  #caQuickSearchFormText {
+    width: 100% !important;
+    flex: 1 1 auto;
+  }
+
+  ul.sf-menu {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+  }
+
+  ul.sf-menu > li {
+    width: 100%;
+  }
+
+  ul.sf-menu > li > a {
+    width: 100% !important;
+    min-height: var(--ca-tap-target) !important;
+    padding: var(--ca-space-2) var(--ca-space-3) !important;
+  }
+
+  ul.sf-menu ul {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-left: 2px solid var(--ca-brand-soft-border) !important;
+    margin-left: var(--ca-space-3) !important;
+    border-radius: 0 !important;
+  }
+
+  #main,
+  #main.width {
+    flex-direction: column !important;
+    padding: var(--ca-space-2) !important;
+  }
+
+  .ca-mobile-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  /* Off-canvas drawer for #leftNav on mobile */
+  #main > div:first-child:has(#leftNav) {
+    flex: 0 0 auto;
+    width: 0;
+  }
+
+  #leftNav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 85vw) !important;
+    max-height: 100vh !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+    z-index: 10500 !important;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: var(--ca-shadow-lg) !important;
+  }
+
+  #leftNav.is-open {
+    transform: translateX(0);
+  }
+
+  #mainContent,
+  #mainContentFull {
+    width: 100% !important;
+    padding: var(--ca-space-3) !important;
+    min-height: auto !important;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100% !important;
+    min-height: var(--ca-tap-target);
+    font-size: 16px !important;
+  }
+
+  a.form-button span,
+  span.form-button button,
+  span.form-button input {
+    min-height: var(--ca-tap-target);
+    padding: 0.6rem 1.1rem !important;
+  }
+
+  /* Ensure wide tables scroll cleanly inside their container */
+  table.listtable {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 10. Reduced Motion Respect
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,84 @@
+/* ==========================================================================
+ * CollectiveAccess Providence - ui-redesign
+ * Design Tokens (University of Winnipeg Official Brand Palette)
+ * Source: https://www.uwinnipeg.ca/branding/colours.html
+ *
+ * Mirror these values in Pawtucket2 Bootstrap 5 SCSS variables if sharing
+ * institutional branding across both front-end and back-end applications.
+ * ========================================================================== */
+
+:root {
+  /* --- Official UWinnipeg Brand Palette --- */
+  --uw-red: #e71c31;         /* Pantone 1788C - Brand accent, borders, icons */
+  --uw-red-bright: #da001b;  /* Pantone 2035C - Hover / high-emphasis red */
+  --uw-red-dark: #9b172e;    /* Pantone 7427C - Accessible links & primary actions (7.2:1 on white) */
+  --uw-black: #2d2926;       /* Pantone Black C - Primary text & dark surfaces (14.5:1 on white) */
+  --uw-white: #ffffff;
+
+  /* --- Semantic Theme Mapping (override these to rebrand) --- */
+  --ca-brand-primary: var(--uw-red-dark);
+  --ca-brand-primary-hover: #7a1123;
+  --ca-brand-accent: var(--uw-red);
+  --ca-brand-accent-bright: var(--uw-red-bright);
+  --ca-brand-soft: #fdf2f3;
+  --ca-brand-soft-border: #f2cfd3;
+
+  /* --- Neutral Surfaces & Text (warm grays derived from Pantone Black C) --- */
+  --ca-bg-page: #f5f4f3;
+  --ca-surface: #ffffff;
+  --ca-surface-alt: #f9f8f7;
+  --ca-surface-hover: #f1efed;
+  --ca-border: #dcd8d5;
+  --ca-border-strong: #b8b1ac;
+  --ca-text: var(--uw-black);
+  --ca-text-muted: #5c5652;     /* >= 7.0:1 on white */
+  --ca-text-inverse: #ffffff;
+
+  /* --- Status Colours (WCAG AA on light surfaces) --- */
+  --ca-success: #1b6b3a;
+  --ca-warning: #8a5300;
+  --ca-danger: #9b172e;
+  --ca-info: #1b4f72;
+
+  /* --- Typography Scale --- */
+  --ca-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ca-font-display: var(--ca-font-sans);
+  --ca-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ca-font-size-xs: 0.785rem;   /* ~11.8px */
+  --ca-font-size-sm: 0.875rem;   /* ~13.1px */
+  --ca-font-size-base: 15px;     /* Readable backend density without crowding */
+  --ca-font-size-md: 1rem;
+  --ca-font-size-lg: 1.15rem;
+  --ca-font-size-xl: 1.35rem;
+  --ca-font-size-2xl: 1.65rem;
+  --ca-line-height: 1.5;
+
+  /* --- Spacing & Radii --- */
+  --ca-space-1: 0.25rem;
+  --ca-space-2: 0.5rem;
+  --ca-space-3: 0.75rem;
+  --ca-space-4: 1rem;
+  --ca-space-5: 1.5rem;
+  --ca-space-6: 2rem;
+
+  --ca-radius-sm: 4px;
+  --ca-radius-md: 6px;
+  --ca-radius-lg: 10px;
+  --ca-radius-pill: 9999px;
+
+  /* --- Elevation --- */
+  --ca-shadow-sm: 0 1px 2px rgba(45, 41, 38, 0.08);
+  --ca-shadow-md: 0 4px 12px rgba(45, 41, 38, 0.12);
+  --ca-shadow-lg: 0 10px 28px rgba(45, 41, 38, 0.18);
+
+  /* --- Layout Dimensions --- */
+  --ca-topbar-height: 64px;
+  --ca-sidebar-width: 260px;
+  --ca-content-max-width: 1440px;
+  --ca-tap-target: 40px;
+
+  /* --- Accessibility --- */
+  --ca-focus-ring: 0 0 0 3px rgba(231, 28, 49, 0.35);
+  --ca-focus-outline: 2px solid var(--ca-brand-primary);
+}
