@@ -277,13 +277,28 @@ ul.sf-menu ul li a:hover {
 .sf-menu-search {
   float: none !important;
   order: 2;
-  display: flex !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   background: var(--ca-surface-alt) !important;
   border: 1px solid var(--ca-border-strong) !important;
   border-radius: var(--ca-radius-pill) !important;
-  padding: 2px var(--ca-space-2) 2px var(--ca-space-3) !important;
-  min-height: 36px;
+  padding: 0 var(--ca-space-2) 0 var(--ca-space-3) !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  overflow: hidden;
+}
+
+.sf-menu-search form,
+#caQuickSearchForm {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px;
 }
 
 .sf-menu-search:focus-within {
@@ -296,10 +311,14 @@ ul.sf-menu ul li a:hover {
   border: none !important;
   background: transparent !important;
   font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.2 !important;
   color: var(--ca-text) !important;
-  padding: 4px 6px !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
   width: 180px !important;
   min-width: 120px;
+  height: 30px !important;
+  min-height: 0 !important;
   outline: none !important;
   box-shadow: none !important;
 }
@@ -309,8 +328,13 @@ ul.sf-menu ul li a:hover {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 28px;
-  min-height: 28px;
+  flex: 0 0 auto;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   color: var(--ca-text-muted) !important;
 }
 
