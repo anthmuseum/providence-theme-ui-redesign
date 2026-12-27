@@ -1279,3 +1279,35 @@ a.link {
   margin-top: var(--ca-space-2) !important;
 }
 
+/* --- 11g. Global typography floor (eliminate minuscule 10–11px text) --- */
+.setStats div,
+.pawtucketStats div,
+.groupList div,
+.yourDisplays div,
+.watchedItems div,
+.searchForms div,
+.comments div,
+.tags div,
+.export div,
+h3.metalist div,
+h3.relTypes div,
+.importers div,
+.savedSearches div,
+.searchTours div,
+div.searchFormEditorElementList,
+div.searchResultDesc,
+.searchNav,
+.paging,
+.list-header-unsorted,
+.list-header-sorted-asc,
+.list-header-sorted-desc {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-xs) !important;
+  line-height: 1.5 !important;
+  color: var(--ca-text) !important;
+}
+
+div.searchResultDesc .searchResultDescHeading {
+  color: var(--ca-brand-primary) !important;
+  font-weight: 600 !important;
+}
