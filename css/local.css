@@ -363,9 +363,9 @@ ul.sf-menu ul li a:hover {
 
 #leftNav {
   position: sticky !important;
-  top: calc(var(--ca-topbar-height) + var(--ca-space-4)) !important;
+  top: var(--ca-space-4) !important;
   width: var(--ca-sidebar-width) !important;
-  max-height: calc(100vh - var(--ca-topbar-height) - var(--ca-space-5));
+  max-height: calc(100vh - var(--ca-space-5));
   height: auto !important;
   overflow-y: auto !important;
   padding: var(--ca-space-3) !important;
@@ -730,6 +730,7 @@ div.summaryData div.unit b,
   max-width: var(--ca-content-max-width) !important;
   margin: 0 auto !important;
   padding: 0 !important;
+  background-color: var(--ca-surface) !important;
   font-size: var(--ca-font-size-xs) !important;
   color: var(--ca-text-muted) !important;
   text-align: center !important;
@@ -1233,7 +1234,7 @@ a.link {
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
-  padding: var(--ca-space-4) !important;
+  padding: 0 !important;
   margin: 0 0 var(--ca-space-3) 0 !important;
   background-color: var(--ca-surface-alt) !important;
   border: 1px solid var(--ca-border) !important;
@@ -1243,6 +1244,7 @@ a.link {
   justify-content: center !important;
   text-align: center !important;
   position: relative;
+  overflow: hidden;
 }
 
 .objectThumbnailsImageContainer,
@@ -1274,6 +1276,9 @@ a.link {
   height: auto !important;
   max-height: 400px !important;
   margin: 0 auto !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
   object-fit: contain;
 }
 
@@ -1443,8 +1448,8 @@ table.objectFullMeta td.objectFullMetaValue {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: var(--ca-space-2) var(--ca-space-3) !important;
+  justify-content: center !important;
+  gap: var(--ca-space-2) var(--ca-space-4) !important;
   margin: var(--ca-space-3) 0 !important;
   padding: var(--ca-space-2) var(--ca-space-3) !important;
   background: var(--ca-surface-alt) !important;
