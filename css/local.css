@@ -1437,3 +1437,85 @@ table.objectFullMeta td.objectFullMetaValue {
     padding: 0 0 var(--ca-space-2) 0 !important;
   }
 }
+
+/* --- 12b. Modernize .searchNav pagination bar (replace 9px/11px & fixed floats) --- */
+.searchNav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ca-space-2) var(--ca-space-3) !important;
+  margin: var(--ca-space-3) 0 !important;
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  background: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  color: var(--ca-text) !important;
+  text-align: center !important;
+}
+
+.searchNav form {
+  float: none !important;
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  font-size: var(--ca-font-size-md) !important;
+  margin: 0 !important;
+}
+
+.searchNav form input[type="text"],
+.searchNav #jumpToPageNum {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  width: 3.5rem !important;
+  min-height: 34px !important;
+  padding: 0.25rem 0.4rem !important;
+  text-align: center !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.searchNav .nav {
+  float: none !important;
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  font-size: var(--ca-font-size-md) !important;
+  text-align: right !important;
+}
+
+.searchNav a.button,
+.searchNav .nav a,
+a.button {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  font-weight: 600 !important;
+  color: var(--ca-brand-primary) !important;
+  text-decoration: none !important;
+}
+
+.searchNav a.button:hover,
+.searchNav .nav a:hover {
+  color: var(--ca-brand-primary-hover) !important;
+  text-decoration: underline !important;
+}
+
+.searchNav .nav a.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 34px !important;
+  padding: 0.25rem 0.65rem !important;
+  background: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.searchNav .nav a.button:hover {
+  background: var(--ca-brand-soft) !important;
+  border-color: var(--ca-brand-primary) !important;
+  text-decoration: none !important;
+}
