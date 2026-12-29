@@ -2128,6 +2128,44 @@ div.bundleContainer .ck-editor__editable_inline {
   min-height: 4.5rem !important;
 }
 
+/* Match rich-text editor content font & colour to site styling */
+div.bundleContainer .ql-editor,
+div.bundleContainer .ck-editor__editable,
+div.bundleContainer .ck-editor__editable_inline,
+div.bundleContainer .ck-content {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.5 !important;
+  color: var(--ca-text) !important;
+}
+
+/* CKEditor 5 toolbar: keep all buttons (incl. Source & Remove Format) on one row, icon-only Source */
+div.bundleContainer .ck-source-editing-button .ck-button__label {
+  display: none !important;
+}
+
+div.bundleContainer .ck-toolbar .ck-toolbar__items {
+  flex-wrap: nowrap !important;
+  gap: 1px !important;
+  overflow-x: auto !important;
+}
+
+div.bundleContainer .ck-toolbar .ck-button {
+  min-width: 24px !important;
+  min-height: 26px !important;
+  padding: 2px 3px !important;
+}
+
+div.bundleContainer .ck-toolbar .ck-toolbar__separator {
+  margin: 2px 3px !important;
+}
+
+@media (max-width: 768px) {
+  div.bundleContainer .ck-toolbar .ck-toolbar__items {
+    flex-wrap: wrap !important;
+  }
+}
+
 /* Delete control wrapper aligned cleanly to the right of the input */
 div.bundleContainer .labelInfo > div[style*="float: right"],
 div.bundleContainer .labelInfo > div[style*="float:right"] {
