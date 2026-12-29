@@ -47,6 +47,35 @@
 <?php
 	if ($this->request->isLoggedIn()) {
 		if ($vs_widgets = $this->getVar('nav')->getHTMLWidgets()) {
+			if ($is_editor && strpos($vs_widgets, 'inspectorInfoRepScroller') !== false) {
+				// Upgrade inspector preview170 thumbnails to `medium` (400px bounding box)
+				// so the full-width sidebar image stays sharp without touching core files.
+				$vs_widgets = preg_replace_callback(
+					"/(\{url:'[^']*_preview170\.[^']*',\s*width:\s*\d+,\s*height:\s*\d+)(.*?representation_id\/(\d+))/s",
+					function($m) {
+						$rep_id = (int)$m[3];
+						if ($rep_id > 0) {
+							$t_rep = new ca_object_representations($rep_id);
+							if ($t_rep->getPrimaryKey()) {
+								$medium_url = $t_rep->getMediaUrl('media', 'medium');
+								$medium_info = $t_rep->getMediaInfo('media', 'medium');
+								$mw = (int)($medium_info['WIDTH'] ?? 0);
+								$mh = (int)($medium_info['HEIGHT'] ?? 0);
+								if ($medium_url && $mw > 0 && $mh > 0) {
+									return "{url:'{$medium_url}', width: {$mw}, height: {$mh}".$m[2];
+								}
+							}
+						}
+						return $m[0];
+					},
+					$vs_widgets
+				);
+				$vs_widgets = str_replace(
+					'containerWidth: 170, containerHeight: 170,',
+					'containerWidth: Math.max(170, Math.floor(jQuery("#inspectorMedia").width() || 374)), containerHeight: Math.max(170, Math.floor(jQuery("#inspectorMedia").width() || 374)), noHorizCentering: true, noVertCentering: true,',
+					$vs_widgets
+				);
+			}
 			print "<div id='widgets'>{$vs_widgets}</div><!-- end widgets -->";
 		}
 		if (!$is_editor) {
