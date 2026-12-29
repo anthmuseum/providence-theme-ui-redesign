@@ -32,7 +32,7 @@ html {
 
 body#providenceApp {
   font-family: var(--ca-font-sans) !important;
-  font-size: 1rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   line-height: var(--ca-line-height) !important;
   color: var(--ca-text) !important;
   background-color: var(--ca-bg-page) !important;
@@ -1332,7 +1332,7 @@ table.caSummaryDownloadOptionsPanelAlertControls select {
   textarea {
     width: 100% !important;
     min-height: var(--ca-tap-target);
-    font-size: 16px !important;
+    font-size: var(--ca-font-size-input-mobile) !important;
   }
 
   a.form-button span,
@@ -2195,7 +2195,7 @@ div.bundleSubLabel {
   padding: 0 !important;
   margin: 0 !important;
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;
   color: var(--ca-text-muted) !important;
@@ -2231,7 +2231,7 @@ div.caHistoryTrackingIconText,
 #leftNav #caColorbox div,
 #leftNav #caColorbox span {
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.9rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   line-height: 1.45 !important;
 }
 
@@ -2248,7 +2248,7 @@ div.caHistoryTrackingIconText,
   align-items: center !important;
   gap: var(--ca-space-2) !important;
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   line-height: 1.3 !important;
   margin: 0 var(--ca-space-3) var(--ca-space-1) 0 !important;
 }
@@ -2265,7 +2265,7 @@ div.caHistoryTrackingIconText,
   height: 30px !important;
   padding: 0.15rem 1.8rem 0.15rem 0.5rem !important;
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
   vertical-align: middle !important;
@@ -2273,7 +2273,7 @@ div.caHistoryTrackingIconText,
 
 .bundleSubLabel .editorBundlePrintControl {
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
 }
 
 /* Override hard-coded font sizes in Artist / related-entity bubbles */
@@ -2284,7 +2284,7 @@ div.roundedRel span.relAnnotation,
 div.caRelatedItem,
 div.caRelatedItem a {
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.9rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   line-height: 1.4 !important;
 }
 
@@ -2403,7 +2403,7 @@ div.bundleContainer .caLabelList > .labelInfo > .formLabel {
   gap: var(--ca-space-2) var(--ca-space-3) !important;
   margin: var(--ca-space-1) 0 0 0 !important;
   padding: 0 !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   font-weight: 400 !important;
   color: var(--ca-text-muted) !important;
 }
@@ -2674,7 +2674,7 @@ div.bundleContainer .ck-toolbar .ck-toolbar__separator {
 }
 
 .ca-editor-tab-caret {
-  font-size: 0.8em;
+  font-size: var(--ca-font-size-icon-sm);
   line-height: 1;
 }
 
@@ -2762,6 +2762,526 @@ div.bundleContainer .caAddLabelButton.ca-add-hidden {
   }
 }
 
+/* Multi-module top tab bar (manage, batch, Tours, library, Import, etc.) */
+.ca-module-tabs-bar {
+  flex-wrap: wrap;
+}
+
+.ca-editor-tab-dropdown {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.ca-editor-tab-dropdown > .ca-editor-edit-menu {
+  left: 0;
+  right: auto;
+  min-width: 220px;
+}
+
+/* ==========================================================================
+ * 15. Search Builder, Advanced Search (.saveAs), #widgets, Bundles & Legacy Overrides
+ * ========================================================================== */
+
+/* --- 15a. Search Builder container & aligned Save/Search footer --- */
+.searchBuilderContainer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ca-space-3) !important;
+  padding: var(--ca-space-3) !important;
+  margin-bottom: var(--ca-space-4) !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-md) !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+.searchBuilderContainer > form,
+.searchBuilderContainer > #searchBuilder,
+.searchBuilderContainer > .query-builder {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.searchBuilderSave {
+  position: static !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.searchBuilderSubmit {
+  position: static !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  text-align: right !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.searchBuilderSubmit a.form-button,
+.searchBuilderSubmit span.form-button {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.searchBuilderSubmit a.form-button span,
+.searchBuilderSubmit span.form-button button,
+.searchBuilderSubmit span.form-button input {
+  padding: 0.45rem 1rem !important;
+  min-height: 36px !important;
+  height: auto !important;
+  line-height: 1.25 !important;
+}
+
+/* --- 15b. jQuery QueryBuilder (.query-builder) token overrides --- */
+.query-builder {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+}
+
+.query-builder .rules-group-container {
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  padding: var(--ca-space-3) !important;
+  margin-bottom: var(--ca-space-2) !important;
+}
+
+.query-builder .rules-group-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ca-space-2) !important;
+  margin-bottom: var(--ca-space-2) !important;
+}
+
+.query-builder .rule-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  padding: var(--ca-space-2) var(--ca-space-3) !important;
+  margin: var(--ca-space-2) 0 !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.query-builder .rule-header {
+  order: 4 !important;
+  margin-left: auto !important;
+}
+
+.query-builder .rule-filter-container,
+.query-builder .rule-operator-container,
+.query-builder .rule-value-container {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.query-builder .rule-filter-container select,
+.query-builder .rule-operator-container select,
+.query-builder .rule-value-container input,
+.query-builder .rule-value-container select {
+  width: auto !important;
+  max-width: 100% !important;
+  min-height: 36px !important;
+  padding: 0.35rem 0.6rem !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.query-builder .btn,
+.query-builder .btn-xs,
+.query-builder .btn-group-xs > .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3rem !important;
+  min-height: 32px !important;
+  padding: 0.35rem 0.65rem !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  border-radius: var(--ca-radius-sm) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* AND / OR toggle button group */
+.query-builder .btn-group {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  margin: 0 !important;
+}
+
+.query-builder .btn-group > .btn {
+  float: none !important;
+  margin: 0 !important;
+}
+
+.query-builder .btn-group > .btn + .btn {
+  margin-left: -1px !important;
+}
+
+.query-builder .btn-group > .btn:first-child:not(:last-child) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.query-builder .btn-group > .btn:last-child:not(:first-child) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Inactive AND/OR condition */
+.query-builder .btn-primary {
+  background-color: var(--ca-surface) !important;
+  border-color: var(--ca-border-strong) !important;
+  color: var(--ca-text) !important;
+}
+
+.query-builder .btn-primary:hover,
+.query-builder .btn-primary:focus-visible {
+  background-color: var(--ca-brand-soft) !important;
+  border-color: var(--ca-brand-primary) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+/* Active AND/OR condition */
+.query-builder .btn-primary.active,
+.query-builder .btn-primary.active:hover,
+.query-builder .btn-primary.active:focus-visible {
+  background-color: var(--ca-brand-primary) !important;
+  border-color: var(--ca-brand-primary) !important;
+  color: var(--ca-text-inverse) !important;
+  font-weight: 600 !important;
+  z-index: 1;
+}
+
+/* Add rule / Add group */
+.query-builder .btn-success {
+  background-color: var(--ca-surface) !important;
+  border-color: var(--ca-border-strong) !important;
+  color: var(--ca-text) !important;
+}
+
+.query-builder .btn-success:hover,
+.query-builder .btn-success:focus-visible,
+.query-builder .btn-success:active {
+  background-color: var(--ca-brand-soft) !important;
+  border-color: var(--ca-brand-primary) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+/* Delete rule / Delete group */
+.query-builder .btn-danger {
+  background-color: var(--ca-surface) !important;
+  border-color: var(--ca-border-strong) !important;
+  color: var(--ca-danger) !important;
+}
+
+.query-builder .btn-danger:hover,
+.query-builder .btn-danger:focus-visible,
+.query-builder .btn-danger:active {
+  background-color: var(--ca-brand-soft) !important;
+  border-color: var(--ca-danger) !important;
+  color: var(--ca-danger) !important;
+}
+
+.query-builder .btn .glyphicon,
+.query-builder .btn i {
+  font-size: var(--ca-font-size-icon-sm) !important;
+  color: inherit !important;
+}
+
+/* --- 15c. Advanced Search div.saveAs --- */
+#advancedSearchFormContainer .saveAs {
+  float: none !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  margin: var(--ca-space-2) var(--ca-space-4) var(--ca-space-2) 0 !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+}
+
+#advancedSearchFormContainer .saveAs input[type="text"] {
+  width: auto !important;
+  min-width: 140px !important;
+  max-width: 220px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+}
+
+#advancedSearchFormContainer .saveAs a,
+#advancedSearchFormContainer .saveAs a.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-brand-primary) !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+}
+
+#advancedSearchFormContainer .saveAs a:hover {
+  color: var(--ca-brand-primary-hover) !important;
+}
+
+/* --- 15d. #leftNav #widgets legacy DIN-Regular, sizing & teal overrides --- */
+#leftNav #widgets .searchType,
+#leftNav #widgets .setStats,
+#leftNav #widgets .pawtucketStats,
+#leftNav #widgets .groupList,
+#leftNav #widgets .watchedItems,
+#leftNav #widgets .metadataAlerts,
+#leftNav #widgets .yourDisplays,
+#leftNav #widgets .searchForms,
+#leftNav #widgets .comments,
+#leftNav #widgets .tags,
+#leftNav h3.libraryCheckIn,
+#leftNav h3.libraryCheckOut,
+#leftNav h3.export,
+#leftNav h3.metalist,
+#leftNav h3.relTypes,
+#leftNav h3.importers,
+#leftNav h3.savedSearches,
+#leftNav h3.searchTours,
+#leftNav h3.storage,
+#leftNav h3.places,
+#leftNav h3.occurrences,
+#leftNav h3.objrep,
+#leftNav h3.lots,
+#leftNav h3.movements,
+#leftNav h3.loans,
+#leftNav h3.entities,
+#leftNav h3.collections,
+#leftNav h3.searchHistory,
+#leftNav h3.searchSaved,
+#leftNav h3.searchTools,
+#leftNav h3.tools,
+#leftNav h3.currentSort {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+  text-transform: none !important;
+  padding: 0 !important;
+  margin: var(--ca-space-3) 0 var(--ca-space-1) 0 !important;
+  background-color: transparent !important;
+}
+
+.setStats div,
+.pawtucketStats div,
+.groupList div,
+.yourDisplays div,
+.watchedItems div,
+.searchForms div,
+.comments div,
+.tags div,
+.export div,
+h3.metalist div,
+h3.relTypes div,
+.importers div,
+.savedSearches div,
+.searchTours div {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.5 !important;
+  color: var(--ca-text) !important;
+}
+
+/* Replace remaining default CA teals (#138290, #134959, #1ab3c8, #1faa99) & legacy fonts */
+#leftNav .resultLink,
+#leftNav .resultLink:hover,
+#leftNav a.button,
+#leftNav .form-button a,
+#leftNav .form-button a:hover,
+div.button a,
+div.button a:hover,
+.searchNav a.button,
+div.searchNoResults,
+.searchNoResults,
+div.searchResultDesc {
+  color: var(--ca-brand-primary) !important;
+  font-family: var(--ca-font-sans) !important;
+}
+
+#leftNav .resultLink {
+  width: auto !important;
+}
+
+/* --- 15e. Editor div.bundleContainer & sub-element legacy overrides --- */
+.formLabelSubtext,
+div.formLabelUploadSizeNote {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text-muted) !important;
+}
+
+.bundleMessage {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  background-color: var(--ca-surface-alt) !important;
+  color: var(--ca-text) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+.editorBundleReturnToHomeControls {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: var(--ca-surface-alt) !important;
+  border-color: var(--ca-border-strong) !important;
+}
+
+/* Legacy sets.css color & typography overrides */
+.caSetItemList,
+.caSetItemList div,
+.caSetItemList a,
+div.setItemThumbnail {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+}
+
+@media (max-width: 768px) {
+  .query-builder .rule-filter-container,
+  .query-builder .rule-operator-container,
+  .query-builder .rule-value-container {
+    flex: 1 1 100% !important;
+  }
+
+  .query-builder .rule-filter-container select,
+  .query-builder .rule-operator-container select,
+  .query-builder .rule-value-container input,
+  .query-builder .rule-value-container select {
+    width: 100% !important;
+  }
+
+  .query-builder .rule-header {
+    order: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  #advancedSearchFormContainer .saveAs,
+  #advancedSearchFormContainer .saveAs input[type="text"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --- 15f. Basic Search & Places Search button alignment and matching sizes --- */
+form#BasicSearchForm div.control-box {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+}
+
+form#BasicSearchForm div.control-box-left-content {
+  display: contents !important;
+}
+
+form#BasicSearchForm div.control-box-left-content .simple-search-box {
+  order: 1 !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+}
+
+form#BasicSearchForm div.control-box-left-content br {
+  display: none !important;
+}
+
+form#BasicSearchForm div.control-box-left-content a.inline-button-small {
+  order: 2 !important;
+  margin-right: auto !important;
+  align-self: center !important;
+  min-height: 36px !important;
+  padding: 0.45rem 1rem !important;
+  box-sizing: border-box !important;
+}
+
+form#BasicSearchForm div.control-box-middle-content {
+  order: 3 !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+form#BasicSearchForm div.control-box-right-content {
+  order: 4 !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+/* Match "Hide hierarchy" / "Show hierarchy" button size to "Search" button */
+form#BasicSearchForm #browseToggle,
+form#BasicSearchForm #browseToggle span.form-button,
+form#BasicSearchForm div.control-box-right-content a.form-button,
+form#BasicSearchForm div.control-box-right-content a.form-button span,
+form#BasicSearchForm div.control-box-right-content span.form-button,
+form#BasicSearchForm div.control-box-right-content span.form-button button,
+form#BasicSearchForm div.control-box-right-content span.form-button input {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 0 1rem !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+form#BasicSearchForm #browseToggle {
+  text-decoration: none !important;
+  padding: 0 !important;
+}
+
+/* Override fixed font-size in .searchReindexHelpText */
+.searchReindexHelpText {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: var(--ca-line-height) !important;
+  color: var(--ca-text) !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
 div.bundleContainer table.attributeListItem input[type="text"],
 div.bundleContainer table.attributeListItem select {
   min-height: 36px !important;
@@ -2806,7 +3326,7 @@ div.bundleContainer .caDeleteItemButton::before,
 div.bundleContainer .caDeleteLabelButton::before {
   content: "\00D7";
   font-family: var(--ca-font-sans);
-  font-size: 1.4rem;
+  font-size: var(--ca-font-size-xl);
   font-weight: 400;
   line-height: 1;
 }
@@ -2849,7 +3369,7 @@ div.bundleContainer > .caAddLabelButton a {
   padding: 0.25rem 0.65rem !important;
   margin: 0 !important;
   font-family: var(--ca-font-sans) !important;
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   font-weight: 500 !important;
   color: var(--ca-text-muted) !important;
   background-color: var(--ca-surface-alt) !important;
@@ -2871,7 +3391,7 @@ div.bundleContainer > .caAddItemButton a .caIcon,
 div.bundleContainer > .caAddItemButton a i,
 div.bundleContainer > .caAddLabelButton a .caIcon,
 div.bundleContainer > .caAddLabelButton a i {
-  font-size: 0.875rem !important;
+  font-size: var(--ca-font-size-sm) !important;
   line-height: 1 !important;
   margin: 0 !important;
   color: inherit !important;
@@ -2883,7 +3403,7 @@ div.bundleContainer > .caAddLabelButton a i {
   margin: 0.15rem 0 var(--ca-space-2) 0;
   padding: 0;
   font-family: var(--ca-font-sans);
-  font-size: 0.875rem;
+  font-size: var(--ca-font-size-sm);
   font-weight: 400;
   line-height: 1.35;
   color: var(--ca-text-muted);
@@ -2914,21 +3434,3 @@ div.bundleContainer > .caAddLabelButton a i {
     margin: 0 0 var(--ca-space-1) 0 !important;
   }
 }
-
-/* Multi-module top tab bar (manage, batch, Tours, library, Import, etc.) */
-.ca-module-tabs-bar {
-  flex-wrap: wrap;
-}
-
-.ca-editor-tab-dropdown {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-}
-
-.ca-editor-tab-dropdown > .ca-editor-edit-menu {
-  left: 0;
-  right: auto;
-  min-width: 220px;
-}
-

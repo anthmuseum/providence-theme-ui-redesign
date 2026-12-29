@@ -52,6 +52,8 @@
   --ca-font-size-lg: 1.2rem;
   --ca-font-size-xl: 1.4rem;
   --ca-font-size-2xl: 1.7rem;
+  --ca-font-size-input-mobile: 16px; /* Prevents iOS auto-zoom on input focus */
+  --ca-font-size-icon-sm: 0.85em;
   --ca-line-height: 1.5;
 
   /* --- Spacing & Radii --- */
