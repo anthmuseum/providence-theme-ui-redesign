@@ -202,6 +202,95 @@
 			});
 		}
 
+		// Hide "Add ..." buttons in editor bundles until at least one value is entered
+		// (or already present in saved data).
+		var caEditorFormSelector = '#mainContent form[id$="EditorForm"]';
+		if (jQuery(caEditorFormSelector).length) {
+			var caBundleHasValue = function($container) {
+				var hasValue = false;
+
+				// Existing saved relationships / items
+				if ($container.find('.roundedRel, .caRelatedItem').length > 0) {
+					return true;
+				}
+
+				// Visible text-like inputs and textareas
+				var $textFields = $container.find('input[type="text"], input[type="number"], input[type="email"], input[type="url"], input[type="search"], input[type="password"], input:not([type]), textarea')
+					.not('.caAddItemButton *, .caAddLabelButton *');
+				$textFields.each(function() {
+					var val = jQuery(this).val();
+					if (typeof val === 'string' && jQuery.trim(val).length > 0) {
+						hasValue = true;
+						return false;
+					}
+				});
+				if (hasValue) { return true; }
+
+				// Rich-text editors (Quill.js & CKEditor 5)
+				var $richEditors = $container.find('.ql-editor, .ck-editor__editable');
+				$richEditors.each(function() {
+					if (jQuery.trim(jQuery(this).text()).length > 0) {
+						hasValue = true;
+						return false;
+					}
+				});
+				if (hasValue) { return true; }
+
+				// Checkboxes and radio buttons
+				if ($container.find('input[type="checkbox"]:checked, input[type="radio"]:checked').length > 0) {
+					return true;
+				}
+
+				// File inputs
+				$container.find('input[type="file"]').each(function() {
+					if (this.files && this.files.length > 0) {
+						hasValue = true;
+						return false;
+					}
+				});
+				if (hasValue) { return true; }
+
+				// Only check <select> values when the bundle has no text/rich-text inputs
+				// (avoids default sub-element dropdowns like Units/Type/Locale triggering Add)
+				if ($textFields.length === 0 && $richEditors.length === 0) {
+					$container.find('select').not('.editorBundleSortControl select, .editorBundlePrintControl select').each(function() {
+						var val = jQuery(this).val();
+						if (val !== null && val !== undefined && jQuery.trim(String(val)).length > 0) {
+							hasValue = true;
+							return false;
+						}
+					});
+				}
+
+				return hasValue;
+			};
+
+			var caUpdateAddButton = function($container) {
+				var $addBtn = $container.children('.caAddItemButton, .caAddLabelButton');
+				if (!$addBtn.length) { return; }
+				$addBtn.toggleClass('ca-add-hidden', !caBundleHasValue($container));
+			};
+
+			var caUpdateAllAddButtons = function() {
+				jQuery(caEditorFormSelector + ' div.bundleContainer').each(function() {
+					caUpdateAddButton(jQuery(this));
+				});
+			};
+
+			caUpdateAllAddButtons();
+			setTimeout(caUpdateAllAddButtons, 150);
+
+			jQuery(document).on('input change keyup', caEditorFormSelector + ' div.bundleContainer', function() {
+				caUpdateAddButton(jQuery(this));
+			});
+
+			jQuery(document).on('click', caEditorFormSelector + ' .caDeleteItemButton, ' + caEditorFormSelector + ' .caDeleteLabelButton', function() {
+				var $container = jQuery(this).closest('div.bundleContainer');
+				setTimeout(function() {
+					caUpdateAddButton($container);
+				}, 50);
+			});
+		}
 	});
 	</script>
 	<?= AssetLoadManager::getLoadHTML($this->request, ['outputTarget' => 'footer']); ?>
