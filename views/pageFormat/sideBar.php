@@ -188,6 +188,21 @@
 				$btn.attr('aria-expanded', 'false').focus();
 			}
 		});
+
+		// Keep inspector slideshow offset synced to the exact container width so no sliver of adjacent images peeks in
+		var caSyncInspectorScroller = function() {
+			var viewer = document.getElementById('inspectorInfoRepScrollingViewerContainer');
+			if (!viewer || typeof inspectorInfoRepScroller === 'undefined' || !inspectorInfoRepScroller) { return; }
+			var w = viewer.getBoundingClientRect().width;
+			if (w > 0) {
+				inspectorInfoRepScroller.containerWidth = w;
+				var idx = (typeof inspectorInfoRepScroller.getCurrentIndex === 'function') ? inspectorInfoRepScroller.getCurrentIndex() : 0;
+				jQuery('#inspectorInfoRepScrollingViewerImageContainer').stop(true, true).css('left', (-idx * w) + 'px');
+			}
+		};
+		caSyncInspectorScroller();
+		setTimeout(caSyncInspectorScroller, 50);
+		jQuery(window).on('resize', caSyncInspectorScroller);
 	});
 </script>
 <?php

@@ -488,30 +488,50 @@ ul.sf-menu ul li a:hover {
 }
 
 #leftNav #inspectorMedia .inspectorInfoRepScrollerImage img {
-  width: 100% !important;
+  width: auto !important;
   max-width: 100% !important;
   height: auto !important;
   display: block !important;
+  margin: 0 auto !important;
   border-radius: var(--ca-radius-sm);
 }
 
 #leftNav #inspectorMedia:has(.rightScroll) #inspectorInfoRepScrollingViewerContainer {
   aspect-ratio: 1 / 1;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
 #leftNav #inspectorMedia:has(.rightScroll) #inspectorInfoRepScrollingViewerImageContainer {
   position: absolute !important;
+  top: 0 !important;
   height: 100% !important;
+  width: 100% !important;
   display: flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 #leftNav #inspectorMedia:has(.rightScroll) .inspectorInfoRepScrollerImage {
   position: relative !important;
+  left: 0 !important;
   flex: 0 0 100% !important;
+  width: 100% !important;
   height: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#leftNav #inspectorMedia:has(.rightScroll) .inspectorInfoRepScrollerImage a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 #leftNav #inspectorMedia:has(.rightScroll) .inspectorInfoRepScrollerImage img {
@@ -525,19 +545,43 @@ ul.sf-menu ul li a:hover {
 #leftNav #inspectorMedia .leftScroll,
 #leftNav #inspectorMedia .rightScroll {
   position: absolute !important;
+  float: none !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   z-index: 5 !important;
-  background: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid var(--ca-border) !important;
   border-radius: 999px !important;
-  width: 28px !important;
-  height: 28px !important;
-  display: inline-flex !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
   padding: 0 !important;
+  line-height: 1 !important;
   box-shadow: var(--ca-shadow-sm);
+}
+
+#leftNav #inspectorMedia .leftScroll a,
+#leftNav #inspectorMedia .rightScroll a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+}
+
+#leftNav #inspectorMedia .leftScroll .caIcon,
+#leftNav #inspectorMedia .rightScroll .caIcon {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
 }
 
 #leftNav #inspectorMedia .leftScroll {
