@@ -87,6 +87,26 @@ a:hover {
   color: var(--ca-brand-primary-hover);
 }
 
+/* Override base.css illegible sf-menu-selected states (base.css had #444 on #4b4a4a = 1.09:1 on hover) */
+a.sf-menu-selected,
+#leftNav h2 a.sf-menu-selected {
+  color: var(--ca-brand-primary) !important;
+  background-color: var(--ca-brand-soft) !important;
+}
+
+a.sf-menu-selected:hover,
+a.sf-menu-selected:focus-visible,
+#leftNav h2 a.sf-menu-selected:hover {
+  color: var(--ca-brand-primary-hover) !important;
+  background-color: var(--ca-brand-soft) !important;
+}
+
+a.sf-menu-disabled-selected,
+#leftNav h2 a.sf-menu-disabled-selected {
+  color: var(--ca-text-muted) !important;
+  background-color: var(--ca-surface-alt) !important;
+}
+
 /* Visible, high-contrast keyboard focus across interactive controls */
 a:focus-visible,
 button:focus-visible,
