@@ -996,6 +996,156 @@ div.summaryData div.unit b,
   color: var(--ca-text) !important;
 }
 
+/* Modernize modals & dialog headers (matches theme tokens & typography) */
+div.dialogHeader {
+  background-color: var(--ca-surface-alt) !important;
+  border-bottom: 1px solid var(--ca-border) !important;
+  color: var(--ca-text) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-md) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  padding: var(--ca-space-3) var(--ca-space-4) !important;
+  margin: 0 !important;
+}
+
+#caSummaryDownloadOptionsPanel,
+.caRelationQuickAddPanel,
+.caRelationInterstitialEditPanel {
+  background-color: var(--ca-surface) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-lg) !important;
+  color: var(--ca-text) !important;
+  font-family: var(--ca-font-sans) !important;
+  overflow: hidden !important;
+}
+
+#caSummaryDownloadOptionsPanel {
+  width: min(680px, 94vw) !important;
+  max-width: 94vw !important;
+  height: auto !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+}
+
+#caSummaryDownloadOptionsPanelContentArea,
+#caRelationQuickAddPanelContentArea,
+#caRelationInterstitialEditPanelContentArea {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.5 !important;
+  color: var(--ca-text) !important;
+  padding: var(--ca-space-4) var(--ca-space-5) !important;
+}
+
+.caSummaryDownloadOptionsPanelAlertText,
+.caSummaryDownloadOptionsPanelAlertControl {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+}
+
+.caSummaryDownloadOptionsPanelAlertControls,
+table.caSummaryDownloadOptionsPanelAlertControls {
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 0 var(--ca-space-4) 0 !important;
+}
+
+table.caSummaryDownloadOptionsPanelAlertControls td.caSummaryDownloadOptionsPanelAlertControl {
+  padding: var(--ca-space-2) var(--ca-space-3) var(--ca-space-2) 0 !important;
+  vertical-align: middle !important;
+}
+
+table.caSummaryDownloadOptionsPanelAlertControls select {
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+#caSummaryDownloadOptionsPanelOptions,
+#caLabelsDownloadOptionsPanelOptions,
+#caResultsDownloadOptionsPanelOptions {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+  line-height: 1.5 !important;
+  padding: var(--ca-space-3) var(--ca-space-4) !important;
+  margin: var(--ca-space-3) 0 !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm) !important;
+}
+
+#caSummaryDownloadOptionsPanelControlButtons {
+  width: 100% !important;
+  margin-top: var(--ca-space-4) !important;
+  padding-top: var(--ca-space-3) !important;
+  border-top: 1px solid var(--ca-border) !important;
+  text-align: center !important;
+}
+
+#caSummaryDownloadOptionsPanelControlButtons table td {
+  padding: var(--ca-space-1) 0 !important;
+  vertical-align: middle !important;
+}
+
+#caSummaryDownloadOptionsPanel .close a,
+#caRelationQuickAddPanel .close a,
+#caRelationInterstitialEditPanel .close a {
+  color: var(--ca-text-muted) !important;
+  font-family: var(--ca-font-sans) !important;
+  text-decoration: none !important;
+}
+
+#caSummaryDownloadOptionsPanel .close a:hover,
+#caRelationQuickAddPanel .close a:hover,
+#caRelationInterstitialEditPanel .close a:hover {
+  color: var(--ca-danger) !important;
+}
+
+#editorFieldList,
+#caHierarchyOverviewPanel,
+#caResultsEditorPanel {
+  border-radius: var(--ca-radius-md) !important;
+  box-shadow: var(--ca-shadow-lg) !important;
+  font-family: var(--ca-font-sans) !important;
+}
+
+@media (max-width: 768px) {
+  #summary #printButton,
+  #summary #caSummaryDisplaySelectorForm {
+    float: none !important;
+  }
+
+  #summary #caSummaryDisplaySelectorForm {
+    display: block !important;
+    margin-bottom: var(--ca-space-2) !important;
+  }
+
+  #summary #caSummaryDisplaySelectorForm .searchFormSelector {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  #summary #caSummaryDisplaySelectorForm select.searchFormSelector {
+    flex: 1 1 auto !important;
+  }
+
+  table.caSummaryDownloadOptionsPanelAlertControls,
+  table.caSummaryDownloadOptionsPanelAlertControls tbody,
+  table.caSummaryDownloadOptionsPanelAlertControls tr,
+  table.caSummaryDownloadOptionsPanelAlertControls td.caSummaryDownloadOptionsPanelAlertControl {
+    display: block !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+  }
+
+  table.caSummaryDownloadOptionsPanelAlertControls select {
+    width: 100% !important;
+  }
+}
+
 /* Summary view thumbnail grid: center thumbnails evenly inside square boxes (fixes box-sizing overflow) */
 #summary .thumbnailsImageContainer {
   box-sizing: border-box !important;
