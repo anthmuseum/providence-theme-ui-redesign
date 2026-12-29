@@ -2166,6 +2166,68 @@ div.bundleContainer .ck-toolbar .ck-toolbar__separator {
   }
 }
 
+/* Editor screen navigation rendered as horizontal tabs above the form */
+#caEditorScreenTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin: 0 0 var(--ca-space-3) 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ca-border-strong);
+  background: transparent;
+}
+
+#caEditorScreenTabs h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+#caEditorScreenTabs h2 a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem !important;
+  margin: 0 0 -1px 0 !important;
+  border: 1px solid transparent !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: var(--ca-radius-sm) var(--ca-radius-sm) 0 0 !important;
+  background: transparent !important;
+  color: var(--ca-text-muted) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#caEditorScreenTabs h2 a:hover {
+  color: var(--ca-text) !important;
+  background-color: var(--ca-surface-alt) !important;
+}
+
+#caEditorScreenTabs h2 a.sf-menu-selected {
+  color: var(--ca-brand-primary) !important;
+  font-weight: 600 !important;
+  background-color: var(--ca-surface) !important;
+  border-color: var(--ca-border) var(--ca-border) var(--ca-brand-primary) var(--ca-border) !important;
+  border-bottom-width: 2px !important;
+}
+
+#caEditorScreenTabs h2 a.sf-menu-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#caEditorScreenTabs ul.arrow {
+  display: none;
+}
+
 div.bundleContainer .caAddItemButton.ca-add-hidden,
 div.bundleContainer .caAddLabelButton.ca-add-hidden {
   display: none !important;

@@ -34,6 +34,11 @@
 </script>
 <?php
 	# --- when viewing dashboard have content area of page extend full width - do not show left nav column
+	$is_editor = (bool) preg_match('!^editor/!', $this->request->getModulePath());
+	$vs_sidebar_nav = '';
+	if ($this->request->isLoggedIn()) {
+		$vs_sidebar_nav = $this->getVar('nav')->getHTMLSideNav('sidebar', ['hideDisabled' => !$is_editor]);
+	}
 	if(!in_array($this->request->getController(), array("Dashboard", "Auth"))){
 ?>
 <div>
@@ -44,7 +49,9 @@
 		if ($vs_widgets = $this->getVar('nav')->getHTMLWidgets()) {
 			print "<div id='widgets'>{$vs_widgets}</div><!-- end widgets -->";
 		}
-		print "<div id='leftNavSidebar'>".$this->getVar('nav')->getHTMLSideNav('sidebar', ['hideDisabled' => !preg_match("!^editor/!", $this->request->getModulePath())])."<div class='editorBottomPadding'><!-- empty --></div></div>";
+		if (!$is_editor) {
+			print "<div id='leftNavSidebar'>{$vs_sidebar_nav}<div class='editorBottomPadding'><!-- empty --></div></div>";
+		}
 	}
 ?>
 </aside><!-- end leftNav -->
@@ -90,8 +97,15 @@
 			TooltipManager::add('#collapseAll', _t("Collapse all metadata elements"));
 	}
 ?>
-	</div><!-- end navBreadCrumbs-->
+	</div><!-- end navBreadCrumbContainer -->
 </nav><!-- end navBreadCrumbContainer -->
 <?php
 		}
+	}
+	if ($is_editor && $this->request->isLoggedIn() && trim($vs_sidebar_nav)) {
+?>
+<nav id="caEditorScreenTabs" class="ca-editor-screen-tabs" aria-label="<?php _p('Editor screens'); ?>">
+	<?= $vs_sidebar_nav; ?>
+</nav>
+<?php
 	}
