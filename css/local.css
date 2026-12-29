@@ -2274,66 +2274,162 @@ div.bundleContainer .ck-toolbar .ck-toolbar__separator {
   }
 }
 
-/* Editor screen navigation rendered as horizontal tabs above the form */
+/* Unified 3-tab editor navigation across all breakpoints: Edit (dropdown), Summary, Log */
 #caEditorScreenTabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.25rem;
+  display: block;
+  position: relative;
   margin: 0 0 var(--ca-space-3) 0;
   padding: 0;
+  overflow: visible;
+  background: transparent;
+  scroll-margin-top: var(--ca-space-2);
+}
+
+@media (min-width: 769px) {
+  #caEditorScreenTabs {
+    /* Align the top edge of #mainContent with the sticky #leftNav sidebar (top: --ca-space-3) */
+    scroll-margin-top: calc(var(--ca-space-3) + var(--ca-space-5));
+  }
+}
+
+.ca-editor-tabs-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
   border-bottom: 1px solid var(--ca-border-strong);
   background: transparent;
 }
 
-#caEditorScreenTabs h2 {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  font-family: var(--ca-font-sans) !important;
-  font-size: var(--ca-font-size-sm) !important;
-  font-weight: 500 !important;
-  line-height: 1.3 !important;
-}
-
-#caEditorScreenTabs h2 a {
-  display: inline-block;
-  padding: 0.5rem 0.9rem !important;
-  margin: 0 0 -1px 0 !important;
-  border: 1px solid transparent !important;
-  border-bottom: 2px solid transparent !important;
-  border-radius: var(--ca-radius-sm) var(--ca-radius-sm) 0 0 !important;
-  background: transparent !important;
-  color: var(--ca-text-muted) !important;
-  font-family: var(--ca-font-sans) !important;
-  font-size: var(--ca-font-size-sm) !important;
-  font-weight: 500 !important;
-  text-decoration: none !important;
-  white-space: nowrap;
+.ca-editor-tab-btn,
+.ca-editor-tab-item {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  margin: 0 0 -1px 0;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--ca-radius-sm) var(--ca-radius-sm) 0 0;
+  background-color: transparent !important;
+  color: var(--ca-text-muted);
+  font-family: var(--ca-font-sans);
+  font-size: var(--ca-font-size-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  min-height: var(--ca-tap-target);
+  overflow: hidden;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-#caEditorScreenTabs h2 a:hover {
-  color: var(--ca-text) !important;
-  background-color: var(--ca-surface-alt) !important;
+.ca-editor-tab-btn {
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  appearance: none;
+  white-space: nowrap;
 }
 
-#caEditorScreenTabs h2 a.sf-menu-selected {
+.ca-editor-tab-item a,
+.ca-editor-tab-item a.sf-menu-selected,
+.ca-editor-tab-item a:hover,
+.ca-editor-tab-item a.sf-menu-selected:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 1rem !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  color: inherit !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: inherit !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-sizing: border-box !important;
+}
+
+.ca-editor-tab-btn:hover,
+.ca-editor-tab-item:hover {
+  color: var(--ca-brand-primary-hover);
+  background-color: var(--ca-brand-soft) !important;
+}
+
+.ca-editor-tab-btn.is-active,
+.ca-editor-tab-item.is-active {
+  color: var(--ca-brand-primary);
+  font-weight: 600;
+  background-color: var(--ca-surface) !important;
+  border-color: var(--ca-border) var(--ca-border) var(--ca-brand-primary) var(--ca-border);
+  border-bottom-width: 2px;
+}
+
+.ca-editor-tab-btn.is-active:hover,
+.ca-editor-tab-item.is-active:hover {
+  color: var(--ca-brand-primary-hover);
+  background-color: var(--ca-brand-soft) !important;
+}
+
+.ca-editor-tab-caret {
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+.ca-editor-edit-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  min-width: 240px;
+  max-width: 100%;
+  list-style: none;
+  margin: 2px 0 0 0;
+  padding: var(--ca-space-1) 0;
+  background: var(--ca-surface);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-md);
+  box-shadow: var(--ca-shadow-md);
+}
+
+.ca-editor-edit-menu[hidden] {
+  display: none;
+}
+
+.ca-editor-edit-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.ca-editor-edit-menu li a {
+  display: block;
+  padding: 0.55rem 1rem !important;
+  line-height: 1.4 !important;
+  color: var(--ca-text) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.ca-editor-edit-menu li a:hover,
+.ca-editor-edit-menu li a:focus-visible {
+  background-color: var(--ca-surface-alt) !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+.ca-editor-edit-menu li a.sf-menu-selected {
   color: var(--ca-brand-primary) !important;
   font-weight: 600 !important;
-  background-color: var(--ca-surface) !important;
-  border-color: var(--ca-border) var(--ca-border) var(--ca-brand-primary) var(--ca-border) !important;
-  border-bottom-width: 2px !important;
+  background-color: var(--ca-brand-soft) !important;
+  border-left-color: var(--ca-brand-primary);
 }
 
-#caEditorScreenTabs h2 a.sf-menu-disabled {
+.ca-editor-edit-menu li a.sf-menu-disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-
-#caEditorScreenTabs ul.arrow {
-  display: none;
 }
 
 div.bundleContainer .caAddItemButton.ca-add-hidden,
@@ -2342,10 +2438,25 @@ div.bundleContainer .caAddLabelButton.ca-add-hidden {
 }
 
 @media (max-width: 768px) {
-  #caEditorScreenTabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .ca-editor-tabs-bar {
+    gap: 0;
+  }
+
+  .ca-editor-tab-btn,
+  .ca-editor-tab-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ca-editor-edit-menu {
+    right: 0;
+    min-width: 0;
+  }
+
+  .ca-editor-edit-menu li a {
+    min-height: 44px;
+    padding: 0.65rem 1rem !important;
+    white-space: normal;
   }
 }
 

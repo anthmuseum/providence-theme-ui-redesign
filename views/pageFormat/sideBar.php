@@ -98,9 +98,98 @@
 		}
 	}
 	if ($is_editor && $this->request->isLoggedIn() && trim($vs_sidebar_nav)) {
+		// Unified 3-tab editor menu across all breakpoints: Edit (dropdown of form screens), Summary, Log
+		$edit_items = [];
+		$summary_link = '';
+		$log_link = '';
+		$edit_is_active = false;
+		$summary_is_active = false;
+		$log_is_active = false;
+
+		$add_tab_anchor = function(string $html): string {
+			return preg_replace_callback(
+				'/(href\s*=\s*["\'])([^"\'#]+)(["\'])/i',
+				function($m) {
+					return $m[1].$m[2].'#caEditorScreenTabs'.$m[3];
+				},
+				$html
+			);
+		};
+
+		if (preg_match_all('/<h2[^>]*>(.*?)<\/h2>/si', $vs_sidebar_nav, $tab_matches)) {
+			foreach ($tab_matches[1] as $inner_html) {
+				$inner_html = trim($inner_html);
+				if (!$inner_html) { continue; }
+				$inner_html = $add_tab_anchor($inner_html);
+				$is_selected = (bool) preg_match('/class\s*=\s*["\'][^"\']*\bsf-menu-selected\b[^"\']*["\']/i', $inner_html);
+				$is_summary = (bool) preg_match('/id\s*=\s*["\']nav_summary["\']/i', $inner_html)
+					|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Summary(?:\/|["\'])/i', $inner_html);
+				$is_log = (bool) preg_match('/id\s*=\s*["\']nav_log["\']/i', $inner_html)
+					|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Log(?:\/|["\'])/i', $inner_html);
+
+				if ($is_summary) {
+					$summary_link = $inner_html;
+					$summary_is_active = $is_selected;
+				} elseif ($is_log) {
+					$log_link = $inner_html;
+					$log_is_active = $is_selected;
+				} else {
+					$edit_items[] = $inner_html;
+					if ($is_selected) {
+						$edit_is_active = true;
+					}
+				}
+			}
+		}
+
+		if (count($edit_items) || $summary_link || $log_link) {
 ?>
-<nav id="caEditorScreenTabs" class="ca-editor-screen-tabs" aria-label="<?php _p('Editor screens'); ?>">
-	<?= $vs_sidebar_nav; ?>
+<nav id="caEditorScreenTabs" class="ca-editor-screen-tabs" aria-label="<?php _p('Editor navigation'); ?>">
+	<div class="ca-editor-tabs-bar">
+		<button type="button" class="ca-editor-tab-btn ca-editor-edit-toggle<?= $edit_is_active ? ' is-active' : ''; ?>" aria-expanded="false" aria-controls="caEditorEditMenu">
+			<?php _p('Edit'); ?> <span class="ca-editor-tab-caret" aria-hidden="true">&#9662;</span>
+		</button>
+<?php if ($summary_link) { ?>
+		<div class="ca-editor-tab-item<?= $summary_is_active ? ' is-active' : ''; ?>"><?= $summary_link; ?></div>
+<?php } ?>
+<?php if ($log_link) { ?>
+		<div class="ca-editor-tab-item<?= $log_is_active ? ' is-active' : ''; ?>"><?= $log_link; ?></div>
+<?php } ?>
+	</div>
+	<ul id="caEditorEditMenu" class="ca-editor-edit-menu" hidden>
+<?php foreach ($edit_items as $item_html) { ?>
+		<li><?= $item_html; ?></li>
+<?php } ?>
+	</ul>
 </nav>
+<script type="text/javascript">
+	jQuery(document).ready(function() {
+		var $btn = jQuery('#caEditorScreenTabs .ca-editor-edit-toggle');
+		var $menu = jQuery('#caEditorEditMenu');
+		if (!$btn.length || !$menu.length) { return; }
+
+		$btn.on('click', function(e) {
+			e.stopPropagation();
+			var willOpen = $menu.prop('hidden');
+			$menu.prop('hidden', !willOpen);
+			$btn.attr('aria-expanded', willOpen ? 'true' : 'false');
+		});
+
+		jQuery(document).on('click', function(e) {
+			if (!jQuery(e.target).closest('#caEditorScreenTabs').length && !$menu.prop('hidden')) {
+				$menu.prop('hidden', true);
+				$btn.attr('aria-expanded', 'false');
+			}
+		});
+
+		jQuery(document).on('keydown', function(e) {
+			if (e.key === 'Escape' && !$menu.prop('hidden')) {
+				$menu.prop('hidden', true);
+				$btn.attr('aria-expanded', 'false').focus();
+			}
+		});
+	});
+</script>
 <?php
+		}
 	}
