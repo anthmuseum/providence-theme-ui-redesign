@@ -14,13 +14,13 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title><?= $this->request->config->get("app_display_name"); ?></title>
 
+		<?= AssetLoadManager::getLoadHTML($this->request); ?>
 		<?php
-			$login_css_url = caGetThemeUrlPath()."/css/login.css";
+			$login_css_url = $this->request->getUrlPathForThemeFile("css/login.css");
 			$login_css_path = $this->request->getDirectoryPathForThemeFile("css/login.css");
 			$login_css_ver = $login_css_path ? @filemtime($login_css_path) : time();
 		?>
 		<link href="<?= $login_css_url; ?>?v=<?= $login_css_ver; ?>" rel="stylesheet" type="text/css" />
-		<?= AssetLoadManager::getLoadHTML($this->request); ?>
 
 		<script type="text/javascript">
 			// initialize CA Utils

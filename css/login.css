@@ -5,8 +5,12 @@
 
 @import url("tokens.css");
 
+html {
+  box-sizing: border-box !important;
+}
+
 *, *::before, *::after {
-  box-sizing: border-box;
+  box-sizing: inherit !important;
 }
 
 html, body {
@@ -201,6 +205,8 @@ del.form-button {
 
 button.ca-login-submit-btn,
 a.ca-login-submit-btn,
+a.ca-login-submit-btn:link,
+a.ca-login-submit-btn:visited,
 a.form-button span,
 span.form-button button,
 span.form-button input,
