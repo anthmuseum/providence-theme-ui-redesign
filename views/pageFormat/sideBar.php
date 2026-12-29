@@ -3,32 +3,8 @@
 		caResizeSideNav();
 		jQuery("#leftNav").on("click", caResizeSideNav);
 		jQuery(window).on("resize", caResizeSideNav);
-
-		jQuery("#caMobileSidebarToggle").on("click", function() {
-			var $nav = jQuery("#leftNav");
-			var isOpen = $nav.toggleClass("is-open").hasClass("is-open");
-			jQuery("#caSidebarBackdrop").toggleClass("is-open", isOpen);
-			jQuery(this).attr("aria-expanded", isOpen ? "true" : "false");
-		});
-		jQuery("#caSidebarBackdrop").on("click", function() {
-			jQuery("#leftNav").removeClass("is-open");
-			jQuery(this).removeClass("is-open");
-			jQuery("#caMobileSidebarToggle").attr("aria-expanded", "false");
-		});
-		jQuery(document).on("keydown", function(e) {
-			if (e.key === "Escape" && jQuery("#leftNav").hasClass("is-open")) {
-				jQuery("#leftNav").removeClass("is-open");
-				jQuery("#caSidebarBackdrop").removeClass("is-open");
-				jQuery("#caMobileSidebarToggle").attr("aria-expanded", "false").focus();
-			}
-		});
 	});
 	function caResizeSideNav() {
-		// Let CSS handle fluid height on tablet/mobile breakpoints
-		if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
-			jQuery("#leftNavSidebar").css("height", "auto");
-			return;
-		}
 		jQuery("#leftNavSidebar").css("height", "auto");
 	}
 </script>
@@ -42,7 +18,6 @@
 	if(!in_array($this->request->getController(), array("Dashboard", "Auth"))){
 ?>
 <div>
-<div id="caSidebarBackdrop" class="ca-sidebar-backdrop" aria-hidden="true"></div>
 <aside id="leftNav" aria-label="<?php _p('Section navigation and inspector'); ?>">
 <?php
 	if ($this->request->isLoggedIn()) {
@@ -89,15 +64,6 @@
 	}
 ?>
 <main id="mainContent<?= (in_array($this->request->getController(), array("Dashboard", "Auth"))) ? "Full" : ""; ?>">
-<?php
-	if(!in_array($this->request->getController(), array("Dashboard", "Auth"))){
-?>
-<button type="button" id="caMobileSidebarToggle" class="ca-mobile-sidebar-toggle" aria-expanded="false" aria-controls="leftNav">
-	<span aria-hidden="true">&#9776;</span> <?php _p('Sidebar / Tools'); ?>
-</button>
-<?php
-	}
-?>
 <?php
 	if ($this->request->isLoggedIn() && ($this->request->user->getPreference('ui_show_breadcrumbs') == 1)) {
 		if (trim($vs_trail = join('<img src="'.$this->request->getUrlPathForThemeFile('graphics/arrows/breadcrumb.png') .'" alt="">', $va_breadcrumb = $this->getVar('nav')->getDestinationAsBreadCrumbTrail()))) {
