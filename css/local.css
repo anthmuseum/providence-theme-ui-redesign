@@ -99,6 +99,19 @@ textarea:focus-visible,
   box-shadow: var(--ca-focus-ring) !important;
 }
 
+/* Keep form control focus ring crisp & unclipped inside tight containers */
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border-color: var(--ca-brand-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--ca-brand-primary), 0 0 0 2px rgba(231, 28, 49, 0.25) !important;
+}
+
 /* Screen-reader only helper & skip link */
 .ca-skip-link {
   position: absolute;
@@ -362,12 +375,12 @@ ul.sf-menu ul li a:hover {
 }
 
 #leftNav {
-  position: sticky !important;
-  top: var(--ca-space-4) !important;
+  position: relative !important;
+  top: auto !important;
   width: var(--ca-sidebar-width) !important;
-  max-height: calc(100vh - var(--ca-space-5));
+  max-height: none !important;
   height: auto !important;
-  overflow-y: auto !important;
+  overflow: visible !important;
   padding: var(--ca-space-3) !important;
   background-color: var(--ca-surface) !important;
   border: 1px solid var(--ca-border) !important;
@@ -737,6 +750,20 @@ div.summaryData div.unit b,
   line-height: 1.6 !important;
 }
 
+/* Override base.css fixed #footer div { width: 784px } so text wraps cleanly on mobile */
+#footer div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-xs) !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+}
+
 #footer a {
   color: var(--ca-brand-primary) !important;
 }
@@ -947,7 +974,9 @@ div.control-box-right-content {
 }
 
 div.control-box-left-content {
-  flex: 1 1 280px;
+  flex: 1 1 200px;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
 div.control-box-right-content {
@@ -955,20 +984,32 @@ div.control-box-right-content {
   margin-left: auto !important;
 }
 
+form#BasicSearchForm {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
 div.simple-search-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ca-space-2);
-  width: 100%;
+  float: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   font-size: var(--ca-font-size-sm);
   font-weight: 600;
 }
 
-div.simple-search-box input#BasicSearchInput {
-  flex: 1 1 220px;
-  width: auto !important;
-  max-width: 100%;
+div.simple-search-box input#BasicSearchInput,
+input#BasicSearchInput {
+  flex: 1 1 160px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
   min-height: 36px;
 }
 
@@ -1097,19 +1138,52 @@ ul.sf-menu ul:empty {
 }
 
 @media (max-width: 768px) {
-  ul.sf-menu ul {
-    display: none !important;
+  ul.sf-menu li {
+    float: none !important;
+    width: 100% !important;
   }
 
+  ul.sf-menu ul {
+    display: none !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  ul.sf-menu ul li {
+    float: none !important;
+    width: 100% !important;
+  }
+
+  ul.sf-menu li.is-submenu-open > ul:has(> li),
   ul.sf-menu li.sfHover > ul:has(> li),
   ul.sf-menu li:focus-within > ul:has(> li) {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
     position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     box-shadow: none !important;
     border: none !important;
     border-left: 2px solid var(--ca-brand-soft-border) !important;
-    margin-left: var(--ca-space-3) !important;
+    margin: 0 0 var(--ca-space-1) var(--ca-space-3) !important;
     padding: var(--ca-space-1) 0 !important;
+    background: transparent !important;
   }
 
   ul.sf-menu ul li a.sf-with-ul {
@@ -1423,23 +1497,48 @@ table.objectFullMeta td.objectFullMetaValue {
   overflow-wrap: break-word;
 }
 
-@media (max-width: 768px) {
+/* Remove excess trailing blank space from rich-text / multiline description fields */
+table.objectFullMeta td.objectFullMetaValue p {
+  margin: 0 0 var(--ca-space-2) 0 !important;
+}
+
+table.objectFullMeta td.objectFullMetaValue p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* On tablet and mobile, render key/value inline as "Heading: content" while retaining horizontal rules */
+@media (max-width: 1024px) {
   table.objectFullMeta,
-  table.objectFullMeta tbody,
-  table.objectFullMeta tr,
-  table.objectFullMeta th.objectFullMetaLabel,
-  table.objectFullMeta td.objectFullMetaValue {
+  table.objectFullMeta tbody {
     display: block !important;
     width: 100% !important;
+  }
+
+  table.objectFullMeta tr {
+    display: block !important;
+    width: 100% !important;
+    padding: var(--ca-space-2) 0 !important;
+    border-bottom: 1px solid var(--ca-border) !important;
     text-align: left !important;
+    line-height: 1.5 !important;
   }
 
-  table.objectFullMeta th.objectFullMetaLabel {
-    padding: var(--ca-space-2) 0 0 0 !important;
+  table.objectFullMeta tr:last-child {
+    border-bottom: none !important;
   }
 
+  table.objectFullMeta th.objectFullMetaLabel,
   table.objectFullMeta td.objectFullMetaValue {
-    padding: 0 0 var(--ca-space-2) 0 !important;
+    display: inline !important;
+    width: auto !important;
+    padding: 0 !important;
+    text-align: left !important;
+    border: none !important;
+  }
+
+  table.objectFullMeta th.objectFullMetaLabel::after {
+    content: ": ";
+    font-weight: 700;
   }
 }
 
@@ -1523,4 +1622,626 @@ a.button {
   background: var(--ca-brand-soft) !important;
   border-color: var(--ca-brand-primary) !important;
   text-decoration: none !important;
+}
+
+/* ==========================================================================
+ * 13. Round 4 Polish: Browse Bar Overflow & Hard-Coded Font-Size Overrides
+ * ========================================================================== */
+
+/* --- 13a. Keep browse panel & search bars within viewport width --- */
+#browse,
+#splashBrowsePanel,
+#splashBrowsePanelContent,
+.browseSelectPanelContentArea,
+#hierarchyBrowserContainer {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  overflow-x: hidden;
+}
+
+.browseSelectPanel {
+  width: min(900px, calc(100vw - 2rem)) !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  height: auto !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+}
+
+div.hierarchyBrowserSearchBar {
+  float: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: var(--ca-space-2) 0 !important;
+  padding: 0 !important;
+}
+
+div.hierarchyBrowserSearchBar label {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 600 !important;
+  flex: 0 0 auto;
+}
+
+div.hierarchyBrowserSearchBar input,
+#hierarchyBrowserSearch,
+input.hierarchyBrowserSearchBar,
+textarea.hierarchyBrowserSearchBar {
+  flex: 1 1 200px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 36px !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+}
+
+div.simple-search-box,
+div.simple-search-box input#BasicSearchInput {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* --- 13b. Override remaining hard-coded font sizes from base.css, PHP & JS --- */
+div.setTools,
+#leftNav div.setTools,
+#leftNav div.visualize,
+#leftNav div.batchTools,
+#leftNav div.setTools a,
+#leftNav div.visualize a,
+#leftNav div.batchTools a,
+#leftNav .creatingNew,
+#caColorbox,
+.addChild,
+.addChild select,
+select[name="type_id"],
+#exportDownloadLink,
+#exportDownloadLink a,
+.ca-media-caption,
+.ca-media-display,
+div.browseSelectPanelListGroupHeading,
+div.hierarchyBrowserHelpText,
+.facetHeadingLink,
+.refineHeading,
+#browseControls,
+#browseCriteria,
+#browseCriteria .criteriaHeading,
+#browseCriteria .criteriaLink,
+#searchRefineParameters .criteriaHeading,
+#browseCriteria a.startOver,
+#searchRefineParameters a.startOver,
+a.inline-button-small,
+div.searchNoResults,
+.editorFieldList,
+#editorFieldListContentArea,
+.hierarchyBrowser,
+.hierarchyBrowser a,
+#leftNav .setTools,
+.notificationContent,
+.smallContent,
+a.feed-icon,
+div.caEditorFormNotifications,
+span.formLabelPlain {
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  line-height: 1.45 !important;
+}
+
+/* Override hard-coded inline font-size styles emitted by PHP/JS widgets */
+[style*="font-size: 8px"],
+[style*="font-size:8px"],
+[style*="font-size: 9px"],
+[style*="font-size:9px"],
+[style*="font-size: 10px"],
+[style*="font-size:10px"],
+[style*="font-size: 11px"],
+[style*="font-size:11px"],
+[style*="font-size: 12px"],
+[style*="font-size:12px"],
+[style*="font-size: 13px"],
+[style*="font-size:13px"],
+[style*="font-size: 0.85rem"],
+[style*="font-size: 0.9rem"] {
+  font-size: var(--ca-font-size-sm) !important;
+}
+
+/* ==========================================================================
+ * 14. ObjectEditor Clean Single-Column Form Layout
+ * ========================================================================== */
+
+/* Hide bundle visibility toggler buttons & collapsed previews */
+form[id$="EditorForm"] div.bundleLabel > span.iconButton:has(a[onclick*="caBundleVisibilityManager.toggle"]),
+form[id$="EditorForm"] div.bundleLabel > span.bundleContentPreview,
+form[id$="EditorForm"] a[onclick*="caBundleVisibilityManager.toggle"] {
+  display: none !important;
+}
+
+/* Hide empty .bundleSubLabel (Source, Depositor, etc. when no sort/print controls are present) */
+.bundleSubLabel,
+div.bundleSubLabel {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: var(--ca-text-muted) !important;
+}
+
+.bundleSubLabel:not(:has(.editorBundleSortControl, .editorBundlePrintControl, .batchEdit, .addComponent)),
+div.bundleSubLabel:not(:has(.editorBundleSortControl, .editorBundlePrintControl, .batchEdit, .addComponent)) {
+  display: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 0 !important;
+}
+
+.bundleSubLabel:has(.editorBundleSortControl, .editorBundlePrintControl, .batchEdit, .addComponent) {
+  padding: 0 0 var(--ca-space-2) 0 !important;
+}
+
+/* Override hard-coded 9px-11px font sizes in inspector metadata & adjacent controls */
+.inspectorChangeDateList,
+.inspectorChangeDateListLine,
+.inspectorCurrentLocation,
+.inspectorNonConformingNumberList,
+#inspectorChangeTypeButton,
+#inspectorLotMediaDownloadButton,
+.inspectorExportControls select,
+div.inspectorLotObjectTypeControls,
+.inspectorLotObjectTypeControls select,
+div.caHistoryTrackingIconText,
+#leftNav #widgets,
+#leftNav #widgets div,
+#leftNav #widgets a,
+#leftNav #caColorbox,
+#leftNav #caColorbox div,
+#leftNav #caColorbox span {
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.45 !important;
+}
+
+.inspectorCurrentLocation {
+  color: var(--ca-text-muted) !important;
+}
+
+/* Compact inline "Sort using" dropdowns (Artist & relationship bundles) */
+.bundleSubLabel .editorBundleSortControl,
+.editorBundleSortControl {
+  float: none !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.3 !important;
+  margin: 0 var(--ca-space-3) var(--ca-space-1) 0 !important;
+}
+
+.bundleSubLabel .editorBundleSortControl select,
+.editorBundleSortControl select,
+.bundleSubLabel select {
+  position: static !important;
+  top: auto !important;
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 220px !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  padding: 0.15rem 1.8rem 0.15rem 0.5rem !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+}
+
+.bundleSubLabel .editorBundlePrintControl {
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.875rem !important;
+}
+
+/* Override hard-coded font sizes in Artist / related-entity bubbles */
+div.roundedRel,
+div.roundedRel a,
+div.roundedRel span,
+div.roundedRel span.relAnnotation,
+div.caRelatedItem,
+div.caRelatedItem a {
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Clean white single-column layout: remove box borders & background shading */
+form[id$="EditorForm"] div.bundleLabel {
+  display: block !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ca-border) !important;
+  padding: 0 0 var(--ca-space-3) 0 !important;
+  margin: var(--ca-space-3) 0 !important;
+  text-align: left !important;
+}
+
+form[id$="EditorForm"] div.bundleLabel:last-of-type {
+  border-bottom: none !important;
+}
+
+form[id$="EditorForm"] div.bundleLabel > span.formLabelText,
+span.formLabelText {
+  display: inline-block !important;
+  margin: 0 0 var(--ca-space-1) 0 !important;
+  padding: 0 !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  font-weight: 700 !important;
+  color: var(--ca-text) !important;
+}
+
+/* Prevent .bundleLabel { font-weight: bold } (base.css line 1233) from cascading into
+ * hierarchical elements (e.g. Chenhall Nomenclature) and other bundle contents. */
+div.bundleContainer,
+div.hierarchyBrowser,
+div.hierarchyBrowserContainer,
+div.hierarchyBrowserLevel,
+div.hierarchyBrowserLevel li,
+div.hierarchyBrowserLevel a,
+a.hierarchyBrowserLevelSelected,
+a.hierarchyBrowserLevelEditButton,
+span.hierarchyBrowserLevelDisabled,
+span.hierarchyBrowserCurrentSelectionHeader,
+span.hierarchyBrowserCurrentSelectionText,
+.hierarchyBrowserFind,
+.hierarchyBrowserHelpText,
+.hierarchyBrowserMessageContainer,
+.hierarchyBrowserItemTerm,
+.hierarchyBrowserItemPath,
+.sf-hier-menu .sf-menu li li a,
+.sf-hier-menu .sf-menu li li a:visited,
+.sf-hier-menu .sf-menu li li li a,
+.sf-hier-menu .sf-menu li li li a:visited {
+  font-weight: 400 !important;
+}
+
+div.bundleContainer,
+div.bundleContainer .caItemList,
+div.bundleContainer .caLabelList,
+div.bundleContainer .labelInfo,
+div.bundleContainer .labelInfo.repeatingItem,
+div.bundleContainer .caLabelList > .labelInfo {
+  display: block !important;
+  width: 100% !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+div.bundleContainer .labelInfo {
+  padding: 3px !important;
+  margin-left: -3px !important;
+  margin-right: -3px !important;
+  width: calc(100% + 6px) !important;
+}
+
+/* Keep each input + trailing X delete button strictly inline and vertically centered */
+div.bundleContainer .labelInfo.repeatingItem,
+div.bundleContainer .caLabelList > .labelInfo {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: var(--ca-space-2) !important;
+  padding: 0.2rem 3px !important;
+  margin: 0 -3px !important;
+  width: calc(100% + 6px) !important;
+}
+
+/* Multi-field / sub-element label bundles (e.g. Alternate Object Name + Type) */
+div.bundleContainer .caLabelList > .labelInfo {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  row-gap: var(--ca-space-1) !important;
+}
+
+div.bundleContainer .caLabelList > .labelInfo > input,
+div.bundleContainer .caLabelList > .labelInfo > textarea {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  order: 1 !important;
+}
+
+div.bundleContainer .caLabelList > .labelInfo > .formLabel {
+  order: 3 !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: var(--ca-space-2) var(--ca-space-3) !important;
+  margin: var(--ca-space-1) 0 0 0 !important;
+  padding: 0 !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  color: var(--ca-text-muted) !important;
+}
+
+div.bundleContainer .caLabelList > .labelInfo > .formLabel .formLabel,
+div.bundleContainer .caLabelList > .labelInfo > .formLabel span {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+div.bundleContainer .caLabelList > .labelInfo > .formLabel select,
+div.bundleContainer .caLabelList > .labelInfo > .formLabel input[type="text"] {
+  width: auto !important;
+  min-width: 140px !important;
+  max-width: 100% !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+}
+
+/* Hide empty error span so flex gap doesn't push inputs right */
+div.bundleContainer .labelInfo.repeatingItem > span.formLabelError:empty,
+div.bundleContainer span.formLabelError:empty {
+  display: none !important;
+}
+
+/* Remove leftover padding/offset from base.css on attribute tables & make containers align */
+div.bundleContainer table.attributeListItem {
+  order: 1 !important;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-collapse: collapse !important;
+  text-align: left !important;
+}
+
+div.bundleContainer table.attributeListItem td,
+div.bundleContainer table.attributeListItem td.attributeListItem,
+div.bundleContainer table.attributeListItem table td {
+  padding: 0 !important;
+  margin: 0 !important;
+  vertical-align: top !important;
+  text-align: left !important;
+}
+
+/* Multi-column container tables (e.g. Measurements, Condition): CSS grid, left-aligned, top-aligned, bounded to container */
+div.bundleContainer table.attributeListItem:has(td + td),
+div.bundleContainer table.attributeListItem:has(td + td) tbody {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+div.bundleContainer table.attributeListItem:has(td + td) tr {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important;
+  gap: var(--ca-space-2) var(--ca-space-3) !important;
+  align-items: start !important;
+  justify-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 var(--ca-space-1) 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+div.bundleContainer table.attributeListItem:has(td + td) td.attributeListItem,
+div.bundleContainer table.attributeListItem:has(td + td) td {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  vertical-align: top !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep labels crisp, left-aligned, and top-aligned inside multi-field containers */
+div.bundleContainer table.attributeListItem .formLabel,
+div.bundleContainer table.attributeListItem .attributeListItem,
+div.bundleContainer table.attributeListItem div {
+  text-align: left !important;
+  vertical-align: top !important;
+  white-space: normal !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Full-width textareas & rich-text editor wrappers (override inline pixel widths from TextAttributeValue.php) */
+div.bundleContainer table.attributeListItem input[type="text"],
+div.bundleContainer table.attributeListItem select,
+div.bundleContainer table.attributeListItem textarea,
+div.bundleContainer textarea,
+div.bundleContainer .ckeditor-wrapper,
+div.bundleContainer .ql-ca-container,
+div.bundleContainer .ck-editor,
+div.bundleContainer .ck-editor__main,
+div.bundleContainer .ql-container,
+div.bundleContainer .ql-toolbar {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+
+/* Delete control wrapper aligned cleanly to the right of the input */
+div.bundleContainer .labelInfo > div[style*="float: right"],
+div.bundleContainer .labelInfo > div[style*="float:right"] {
+  float: none !important;
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Delete button: clean "×" (multiplication sign), red + shaded circle on hover */
+div.bundleContainer .caDeleteItemButton,
+div.bundleContainer .caDeleteLabelButton {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  color: var(--ca-text-muted) !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+div.bundleContainer .caDeleteItemButton::before,
+div.bundleContainer .caDeleteLabelButton::before {
+  content: "\00D7";
+  font-family: var(--ca-font-sans);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+div.bundleContainer .caDeleteItemButton i,
+div.bundleContainer .caDeleteItemButton .caIcon,
+div.bundleContainer .caDeleteItemButton .fa,
+div.bundleContainer .caDeleteLabelButton i,
+div.bundleContainer .caDeleteLabelButton .caIcon,
+div.bundleContainer .caDeleteLabelButton .fa {
+  display: none !important;
+}
+
+div.bundleContainer .caDeleteItemButton:hover,
+div.bundleContainer .caDeleteLabelButton:hover {
+  background-color: var(--ca-brand-soft) !important;
+  color: var(--ca-danger) !important;
+}
+
+/* Compact "Add <element>" button directly beneath last item, confined to button width */
+div.bundleContainer > .caAddItemButton,
+div.bundleContainer > .caAddLabelButton {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: fit-content !important;
+  margin: var(--ca-space-1) 0 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  text-align: left !important;
+}
+
+div.bundleContainer > .caAddItemButton a,
+div.bundleContainer > .caAddLabelButton a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--ca-space-1) !important;
+  min-height: 28px !important;
+  padding: 0.25rem 0.65rem !important;
+  margin: 0 !important;
+  font-family: var(--ca-font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--ca-text-muted) !important;
+  background-color: var(--ca-surface-alt) !important;
+  border: 1px solid var(--ca-border-strong) !important;
+  border-radius: var(--ca-radius-sm) !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+div.bundleContainer > .caAddItemButton a:hover,
+div.bundleContainer > .caAddLabelButton a:hover {
+  background-color: var(--ca-surface-hover) !important;
+  border-color: var(--ca-text-muted) !important;
+  color: var(--ca-text) !important;
+}
+
+div.bundleContainer > .caAddItemButton a .caIcon,
+div.bundleContainer > .caAddItemButton a i,
+div.bundleContainer > .caAddLabelButton a .caIcon,
+div.bundleContainer > .caAddLabelButton a i {
+  font-size: 0.875rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+/* Bootstrap-style muted help text shown directly below editor form elements */
+.ca-field-help {
+  display: block;
+  margin: 0.15rem 0 var(--ca-space-2) 0;
+  padding: 0;
+  font-family: var(--ca-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ca-text-muted);
+}
+
+/* On mobile, keep × delete button strictly to the right of its input */
+@media (max-width: 768px) {
+  div.bundleContainer .labelInfo.repeatingItem {
+    flex-wrap: nowrap !important;
+  }
+
+  div.bundleContainer table.attributeListItem {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+  }
+
+  div.bundleContainer table.attributeListItem td.attributeListItem {
+    padding: 0 !important;
+  }
+
+  /* Stack multi-column container inputs (e.g. Measurements) on narrow mobile screens */
+  div.bundleContainer table.attributeListItem:has(td + td),
+  div.bundleContainer table.attributeListItem:has(td + td) tbody,
+  div.bundleContainer table.attributeListItem:has(td + td) tr,
+  div.bundleContainer table.attributeListItem:has(td + td) td.attributeListItem {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 var(--ca-space-1) 0 !important;
+  }
 }

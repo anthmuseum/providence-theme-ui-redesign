@@ -137,6 +137,36 @@
 			caUI.utils.copyToClipboard(code, <?= json_encode(_t('Copied code to clipboard')); ?>, { header: <?= json_encode(_t('Developer tools')); ?>, life: 1000, openDuration: 'fast', closeDuration: 'fast' });
 			e.preventDefault();
 		});
+
+		// Render editor field tooltips as inline Bootstrap-style help text below each field
+		// instead of hover popups (runs after TooltipManager initializes).
+		setTimeout(function() {
+			jQuery('#mainContent form[id$="EditorForm"] div.bundleLabel span.formLabelText[title]').each(function() {
+				var $label = jQuery(this);
+				var raw = $label.attr('title') || '';
+				if (!raw) { return; }
+				var $tmp = jQuery('<div>').html(raw);
+				$tmp.find('.tooltipHead').remove();
+				var helpHtml = jQuery.trim($tmp.html());
+				if (helpHtml) {
+					var $bundle = $label.closest('div.bundleLabel');
+					if (!$bundle.find('.ca-field-help').length) {
+						var $help = jQuery('<div class="ca-field-help"></div>').html(helpHtml);
+						var $addBtn = $bundle.find('div.bundleContainer > .caAddItemButton, div.bundleContainer > .caAddLabelButton').first();
+						if ($addBtn.length) {
+							$help.insertBefore($addBtn);
+						} else {
+							$help.appendTo($bundle);
+						}
+					}
+				}
+				if ($label.data('ui-tooltip')) {
+					$label.tooltip('destroy');
+				}
+				$label.removeAttr('title');
+			});
+		}, 0);
+
 	});
 	</script>
 	<?= AssetLoadManager::getLoadHTML($this->request, ['outputTarget' => 'footer']); ?>

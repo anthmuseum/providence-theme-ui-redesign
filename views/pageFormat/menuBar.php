@@ -64,6 +64,27 @@
 			var $wrapper = jQuery('#navWrapper');
 			var isOpen = $wrapper.toggleClass('is-open').hasClass('is-open');
 			jQuery(this).attr('aria-expanded', isOpen ? 'true' : 'false');
+			if (!isOpen) {
+				$wrapper.find('li.is-submenu-open').removeClass('is-submenu-open sfHover');
+			}
+		});
+
+		// On mobile viewports, toggle submenus on tap instead of relying on Superfish hover/animation
+		jQuery('ul.sf-menu').on('click', 'li > a', function(e) {
+			if (!window.matchMedia || !window.matchMedia('(max-width: 768px)').matches) {
+				return;
+			}
+			var $li = jQuery(this).parent('li');
+			var $submenu = $li.children('ul');
+			if ($submenu.length && $submenu.children('li').length) {
+				e.preventDefault();
+				e.stopPropagation();
+				var willOpen = !$li.hasClass('is-submenu-open');
+				$li.siblings('li.is-submenu-open').removeClass('is-submenu-open sfHover');
+				$li.toggleClass('is-submenu-open', willOpen);
+				$li.toggleClass('sfHover', willOpen);
+				$submenu.stop(true, true).removeAttr('style');
+			}
 		});
 	});
 </script>
