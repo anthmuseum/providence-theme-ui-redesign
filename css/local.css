@@ -2914,3 +2914,21 @@ div.bundleContainer > .caAddLabelButton a i {
     margin: 0 0 var(--ca-space-1) 0 !important;
   }
 }
+
+/* Multi-module top tab bar (manage, batch, Tours, library, Import, etc.) */
+.ca-module-tabs-bar {
+  flex-wrap: wrap;
+}
+
+.ca-editor-tab-dropdown {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.ca-editor-tab-dropdown > .ca-editor-edit-menu {
+  left: 0;
+  right: auto;
+  min-width: 220px;
+}
+
