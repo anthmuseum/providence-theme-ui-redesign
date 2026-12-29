@@ -167,6 +167,41 @@
 			});
 		}, 0);
 
+		// Auto-expand and shrink textareas to fit their content without scrollbars.
+		// Uses native CSS `field-sizing: content` where supported, with a JS fallback
+		// for browsers without support (e.g. Firefox).
+		if (!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'))) {
+			var caAutoResizeTextarea = function(el) {
+				if (!el || el.tagName !== 'TEXTAREA' || el.offsetParent === null) { return; }
+				var prevScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+				el.style.setProperty('height', 'auto', 'important');
+				var borderOffset = (el.offsetHeight - el.clientHeight) || 0;
+				if (el.scrollHeight > 0) {
+					el.style.setProperty('height', (el.scrollHeight + borderOffset) + 'px', 'important');
+				}
+				window.scrollTo(window.pageXOffset || document.documentElement.scrollLeft, prevScrollTop);
+			};
+
+			var caResizeAllTextareas = function() {
+				jQuery('#mainContent textarea').each(function() {
+					caAutoResizeTextarea(this);
+				});
+			};
+
+			caResizeAllTextareas();
+			setTimeout(caResizeAllTextareas, 100);
+
+			jQuery(document).on('input change focus', '#mainContent textarea', function() {
+				caAutoResizeTextarea(this);
+			});
+
+			var caResizeTimer;
+			jQuery(window).on('resize', function() {
+				clearTimeout(caResizeTimer);
+				caResizeTimer = setTimeout(caResizeAllTextareas, 100);
+			});
+		}
+
 	});
 	</script>
 	<?= AssetLoadManager::getLoadHTML($this->request, ['outputTarget' => 'footer']); ?>

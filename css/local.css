@@ -522,7 +522,18 @@ textarea {
 }
 
 textarea {
-  resize: vertical !important;
+  resize: none !important;
+  overflow-y: hidden !important;
+  field-sizing: content;
+  min-height: 4.5rem;
+  max-height: none !important;
+}
+
+/* Override inline pixel heights from caHTMLTextInput when native field-sizing is supported */
+@supports (field-sizing: content) {
+  textarea {
+    height: auto !important;
+  }
 }
 
 input[type="text"],
@@ -2096,6 +2107,25 @@ div.bundleContainer .ql-toolbar {
   min-width: 0 !important;
   box-sizing: border-box !important;
   margin: 0 !important;
+}
+
+/* Auto-expand & shrink rich-text editors (Quill.js & CKEditor 5) to fit content without scrollbars */
+div.bundleContainer .ql-ca-editor,
+div.bundleContainer .ql-container,
+div.bundleContainer .ql-editor,
+div.bundleContainer .ckeditor-wrapper,
+div.bundleContainer .ck-editor__main,
+div.bundleContainer .ck-editor__editable,
+div.bundleContainer .ck-editor__editable_inline {
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+div.bundleContainer .ql-editor,
+div.bundleContainer .ck-editor__editable,
+div.bundleContainer .ck-editor__editable_inline {
+  min-height: 4.5rem !important;
 }
 
 /* Delete control wrapper aligned cleanly to the right of the input */
