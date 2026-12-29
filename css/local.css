@@ -940,6 +940,94 @@ div.summaryData div.unit b,
   line-height: 1.6 !important;
 }
 
+/* Summary view controls: keep floated "Display:" dropdown & PDF icon cleanly above #title rule */
+#summary {
+  margin-top: var(--ca-space-2) !important;
+}
+
+#summary #printButton {
+  float: right !important;
+  width: auto !important;
+  margin: 0 0 var(--ca-space-2) var(--ca-space-3) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 36px;
+}
+
+#summary #printButton a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--ca-brand-primary) !important;
+}
+
+#summary #caSummaryDisplaySelectorForm {
+  float: right !important;
+  margin: 0 0 var(--ca-space-2) 0 !important;
+}
+
+#summary #caSummaryDisplaySelectorForm .searchFormSelector {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--ca-space-2);
+  font-family: var(--ca-font-sans) !important;
+  font-size: var(--ca-font-size-sm) !important;
+  color: var(--ca-text) !important;
+  margin: 0 !important;
+}
+
+#summary #caSummaryDisplaySelectorForm select.searchFormSelector {
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 !important;
+}
+
+#summary #title {
+  clear: both !important;
+  margin-top: var(--ca-space-2) !important;
+  margin-bottom: var(--ca-space-3) !important;
+  padding-top: var(--ca-space-2) !important;
+  padding-bottom: var(--ca-space-2) !important;
+  border-bottom: 1px solid var(--ca-border-strong) !important;
+  font-family: var(--ca-font-display) !important;
+  font-size: var(--ca-font-size-xl) !important;
+  font-weight: 600 !important;
+  color: var(--ca-text) !important;
+}
+
+/* Summary view thumbnail grid: center thumbnails evenly inside square boxes (fixes box-sizing overflow) */
+#summary .thumbnailsImageContainer {
+  box-sizing: border-box !important;
+  width: 134px !important;
+  height: 134px !important;
+  padding: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--ca-border) !important;
+  border-radius: var(--ca-radius-sm);
+  background: var(--ca-surface);
+  overflow: hidden;
+}
+
+#summary .thumbnailsImageContainer > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#summary .thumbnailsImageContainer img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+}
+
 /* Override base.css fixed #footer div { width: 784px } so text wraps cleanly on mobile */
 #footer div {
   width: 100% !important;
