@@ -20,7 +20,8 @@ An accessible, mobile-responsive backend theme for **CollectiveAccess Providence
 | `themeInfo.conf` | Registers the theme (`code = ui-redesign`, `name = UWinnipeg Responsive Theme`) in CollectiveAccess Preferences. |
 | `css/tokens.css` | Centralized CSS custom properties for brand palette, semantic neutrals, typography scale, spacing, radii, shadows, layout widths, and focus rings. |
 | `css/local.css` | Main theme overrides loaded after `themes/default/css/base.css`. |
-| `css/login.css` | Responsive, centered card styling shared by the login and logged-out pages. |
+| `css/login.css` | Responsive, centered card styling shared by the login, logged-out, and auth error pages. |
+| `css/error.css` | Responsive card layout for fatal and configuration error pages using `tokens.css` variables. |
 | `graphics/logos/` | Official UWinnipeg horizontal (`uw-logo-horiz-rgb-black.png`) and stacked (`uw-logo-centre-stack-rgb-black.png`) logos. |
 | `views/pageFormat/pageHeader.php` | HTML5 doctype, viewport meta, skip link, automatic `filemtime` cache-busting for `tokens.css` and `local.css`, removes legacy `<div align="center">`. |
 | `views/pageFormat/menuBar.php` | Responsive top nav with UWinnipeg logo, compact `34px` quick search, accessible mobile menu toggle (`#caMobileNavToggle`), and tap-to-toggle mobile submenus. |
@@ -30,6 +31,10 @@ An accessible, mobile-responsive backend theme for **CollectiveAccess Providence
 | `views/find/Results/ca_objects_results_thumbnail_html.php` | Thumbnail grid view using `medium` (`400×400`) derivatives and readable captions. |
 | `views/system/login_html.php` | Accessible, UWinnipeg-branded HTML5 login screen. |
 | `views/system/logged_out_html.php` | Matching UWinnipeg-branded HTML5 logged-out screen with styled "Login again" button (`a.ca-login-submit-btn`). |
+| `views/system/fatal_error_html.php` | Theme-styled HTML5 fatal error page preserving debug stack trace when `__CA_ENABLE_DEBUG_OUTPUT__` or `__CA_STACKTRACE_ON_EXCEPTION__` is enabled. |
+| `views/system/auth_error_html.php` | Matching UWinnipeg-branded HTML5 authentication error screen. |
+| `views/system/configuration_error_html.php` | Theme-styled HTML5 configuration error page using `error.css`. |
+| `views/system/error_html.php` | Inline error notification fragment rendered inside the main layout. |
 
 ## Design Tokens (`css/tokens.css`)
 
@@ -99,7 +104,14 @@ Key layout & typography defaults:
    ```ini
    theme = ui-redesign
    ```
-3. **Clearing caches after view/config changes:**
+3. **Fatal & configuration error pages (`setup.php`):** CollectiveAccess's `fatalErrorHtmlView()` and `caGetThemeUrlPath()` read `__CA_THEME_DIR__` / `__CA_THEME_URL__` before the `View` layer loads `app.conf`. In `setup.php` (on Docker, `/mnt/nvme/providence/dev/config/setup.php`), set:
+   ```php
+   if (!defined("__CA_THEME__")) {
+       define("__CA_THEME__", "ui-redesign");
+   }
+   ```
+   *(Or update `$_CA_THEMES_BY_DEVICE` in `setup.php` if already defined there.)*
+4. **Clearing caches after view/config changes:**
    ```bash
    cd /mnt/nvme/providence && sudo docker compose exec -u www-data providence-dev php support/bin/caUtils clear-caches
    ```
