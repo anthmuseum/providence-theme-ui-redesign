@@ -30,7 +30,9 @@ An accessible, mobile-responsive backend theme for **CollectiveAccess Providence
 | `views/find/Results/ca_objects_results_full_html.php` | Full object list view with centered titles, native `400×400` `medium` thumbnails, and a responsive 30/70 metadata table (collapsing to inline `Label: Value` rows on tablet/mobile) that hides empty values. |
 | `views/find/Results/ca_objects_results_thumbnail_html.php` | Thumbnail grid view using `medium` (`400×400`) derivatives and readable captions. |
 | `views/system/login_html.php` | Accessible, UWinnipeg-branded HTML5 login screen. |
+| `views/system/login_verify_html.php` | Matching UWinnipeg-branded HTML5 two-factor verification code screen (`system/auth/Verify`). |
 | `views/system/logged_out_html.php` | Matching UWinnipeg-branded HTML5 logged-out screen with styled "Login again" button (`a.ca-login-submit-btn`). |
+| `views/system/preferences_mfa_html.php` | Overrides MFA setup/management screen to render a single control box at the bottom and reflect mandatory 2FA when `mfa_required = 1`. |
 | `views/system/fatal_error_html.php` | Theme-styled HTML5 fatal error page preserving debug stack trace when `__CA_ENABLE_DEBUG_OUTPUT__` or `__CA_STACKTRACE_ON_EXCEPTION__` is enabled. |
 | `views/system/auth_error_html.php` | Matching UWinnipeg-branded HTML5 authentication error screen. |
 | `views/system/configuration_error_html.php` | Theme-styled HTML5 configuration error page using `error.css`. |
@@ -111,7 +113,15 @@ Key layout & typography defaults:
    }
    ```
    *(Or update `$_CA_THEMES_BY_DEVICE` in `setup.php` if already defined there.)*
-4. **Clearing caches after view/config changes:**
+4. **Mandatory email verification & MFA (`authentication.conf`):** The theme styles the login verification, email verification, and MFA enrollment screens cleanly on its own (hiding editor tabs/sidebars on auth workflow routes and rendering a single bottom control box on `EditMFAPrefs`). To make 2FA and email verification **mandatory**, install the standalone `authEnforcement` plugin in `app/plugins/authEnforcement/` and add the following to `app/conf/local/authentication.conf` (in addition to SMTP settings and `__CA_MFA_ENCRYPTION_KEY__`):
+   ```ini
+   mfa_enabled = 1
+   mfa_email_fallback = 1
+   mfa_required = 1
+   email_verification_required = 1
+   ```
+   When `mfa_required = 1`, `preferences_mfa_html.php` hides the **Disable two-factor authentication** button and updates the screen text to indicate 2FA is required; the plugin blocks `system/Preferences/MFADisable` server-side.
+5. **Clearing caches after view/config changes:**
    ```bash
    cd /mnt/nvme/providence && sudo docker compose exec -u www-data providence-dev php support/bin/caUtils clear-caches
    ```

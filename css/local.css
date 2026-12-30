@@ -956,6 +956,8 @@ div.summaryData div.unit b,
   padding: var(--ca-space-3) var(--ca-space-4) !important;
   font-size: var(--ca-font-size-sm) !important;
   line-height: 1.45 !important;
+  max-height: none !important;
+  overflow-y: visible !important;
 }
 
 #footerContainer {

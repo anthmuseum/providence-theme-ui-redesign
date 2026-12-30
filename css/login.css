@@ -138,9 +138,10 @@ a:hover {
 #loginForm form input[type="password"] {
   display: block;
   width: 100%;
+  max-width: 100%;
   min-height: 44px;
   margin-top: var(--ca-space-1);
-  padding: 0.6rem 2.75rem 0.6rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   font-family: var(--ca-font-sans);
   font-size: 16px;
   font-weight: 400;
@@ -149,6 +150,11 @@ a:hover {
   border: 1px solid var(--ca-border-strong);
   border-radius: var(--ca-radius-sm);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#loginForm form .ca-password-field input[type="text"],
+#loginForm form .ca-password-field input[type="password"] {
+  padding-right: 2.75rem;
 }
 
 #loginForm form input[type="text"]:focus,
@@ -256,6 +262,14 @@ span.form-button:focus-visible button {
   border-top: 1px solid var(--ca-border);
   text-align: center;
   font-size: var(--ca-font-size-sm);
+}
+
+#forgotLink.ca-verify-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ca-space-5);
+  flex-wrap: wrap;
 }
 
 #forgotLink a {

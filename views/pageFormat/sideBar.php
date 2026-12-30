@@ -12,7 +12,12 @@
 	# --- when viewing dashboard have content area of page extend full width - do not show left nav column
 	$module_path = (string) $this->request->getModulePath();
 	$controller = (string) $this->request->getController();
-	$is_full_width_controller = in_array($controller, array("Dashboard", "Auth"), true);
+	$action = (string) $this->request->getAction();
+	$is_auth_workflow = (
+		in_array($controller, array("Dashboard", "Auth", "Verify"), true)
+		|| ($module_path === 'system' && $controller === 'Preferences' && in_array($action, array('EditMFAPrefs', 'MFABeginSetup', 'MFAConfirmSetup', 'MFARegenerateCodes'), true))
+	);
+	$is_full_width_controller = $is_auth_workflow;
 	$is_editor = (bool) preg_match('!^editor/!', $module_path);
 	$is_find = ($module_path === 'find' || (bool) preg_match('!^find/!', $module_path));
 	$is_admin_system_config = (
