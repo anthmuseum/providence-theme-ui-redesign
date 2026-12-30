@@ -15,6 +15,10 @@
 	$is_full_width_controller = in_array($controller, array("Dashboard", "Auth"), true);
 	$is_editor = (bool) preg_match('!^editor/!', $module_path);
 	$is_find = ($module_path === 'find' || (bool) preg_match('!^find/!', $module_path));
+	$is_admin_system_config = (
+		($module_path === 'administrate/setup' && in_array($controller, array('Interfaces', 'Elements', 'RelationshipTypes', 'Locales', 'ConfigurationCheck', 'DataDictionary'), true))
+		|| $module_path === 'administrate/maintenance'
+	);
 
 	$vs_sidebar_nav = '';
 	$vs_widgets = '';
@@ -239,6 +243,133 @@
 <?php } ?>
 	</ul>
 <?php } ?>
+</nav>
+<?php
+			}
+		} elseif ($is_admin_system_config) {
+			// Administration (Setup) tabs:
+			// Catalogue settings (User interfaces, Metadata elements, Relationship types, Data dictionary)
+			// | Localization | System Configuration | Maintenance (dropdown) | any others
+			$catalogue_items = [];
+			$catalogue_is_active = false;
+			$localization_tab = null;
+			$system_config_tab = null;
+			$maintenance_tab = null;
+			$other_tabs = [];
+
+			if (preg_match_all('/<h2[^>]*>(.*?)<\/h2>(?:\s*<ul[^>]*>(.*?)<\/ul>)?/si', $vs_sidebar_nav, $tab_matches, PREG_SET_ORDER)) {
+				foreach ($tab_matches as $idx => $match) {
+					$inner_html = trim($match[1]);
+					if (!$inner_html) { continue; }
+					$inner_html = $add_tab_anchor($inner_html);
+					$sub_html = isset($match[2]) ? trim($match[2]) : '';
+					$has_sub = ($sub_html !== '');
+					$sub_selected = $has_sub && (bool) preg_match('/class\s*=\s*["\'][^"\']*\bsf-menu-selected\b[^"\']*["\']/i', $sub_html);
+					$is_selected = (bool) preg_match('/class\s*=\s*["\'][^"\']*\bsf-menu-selected\b[^"\']*["\']/i', $inner_html) || $sub_selected;
+
+					$label = trim(html_entity_decode(strip_tags($inner_html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+					$label = preg_replace('/\s*[›»]\s*$/u', '', $label);
+
+					$is_uis = (bool) preg_match('/id\s*=\s*["\']nav_editor_uis["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Interfaces(?:\/|["\']|#)/i', $inner_html);
+					$is_elements = (bool) preg_match('/id\s*=\s*["\']nav_metadata_elements["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Elements(?:\/|["\']|#)/i', $inner_html);
+					$is_rel_types = (bool) preg_match('/id\s*=\s*["\']nav_relationship_types["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/RelationshipTypes(?:\/|["\']|#)/i', $inner_html);
+					$is_data_dict = (bool) preg_match('/id\s*=\s*["\']nav_data_dictionary["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/DataDictionary(?:\/|["\']|#)/i', $inner_html);
+					$is_locales = (bool) preg_match('/id\s*=\s*["\']nav_locales["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Locales(?:\/|["\']|#)/i', $inner_html);
+					$is_config_check = (bool) preg_match('/id\s*=\s*["\']nav_configCheck["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/ConfigurationCheck(?:\/|["\']|#)/i', $inner_html);
+					$is_maintenance = (bool) preg_match('/id\s*=\s*["\']nav_maintenance["\']/i', $inner_html)
+						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/administrate\/maintenance(?:\/|["\']|#)/i', $inner_html)
+						|| strcasecmp($label, 'Maintenance') === 0;
+
+					if ($is_uis || $is_elements || $is_rel_types || $is_data_dict) {
+						$catalogue_items[] = $inner_html;
+						if ($is_selected) { $catalogue_is_active = true; }
+					} elseif ($is_locales) {
+						$localization_tab = [
+							'html' => preg_replace('/>([^<]+)</', '>'._t('Localization').'<', $inner_html, 1),
+							'active' => $is_selected,
+						];
+					} elseif ($is_config_check) {
+						$system_config_tab = [
+							'html' => preg_replace('/>([^<]+)</', '>'._t('System Configuration').'<', $inner_html, 1),
+							'active' => $is_selected,
+						];
+					} elseif ($is_maintenance) {
+						$maintenance_tab = [
+							'id' => 'caAdminMaintenanceMenu',
+							'label' => $label ?: _t('Maintenance'),
+							'html' => $inner_html,
+							'sub' => $has_sub ? $add_tab_anchor($sub_html) : '',
+							'active' => $is_selected,
+						];
+					} else {
+						$other_tabs[] = [
+							'id' => 'caModuleTabMenu_'.$idx,
+							'label' => $label,
+							'html' => $inner_html,
+							'sub' => $has_sub ? $add_tab_anchor($sub_html) : '',
+							'active' => $is_selected,
+						];
+					}
+				}
+			}
+
+			if (count($catalogue_items) || $localization_tab || $system_config_tab || $maintenance_tab || count($other_tabs)) {
+?>
+<nav id="caEditorScreenTabs" class="ca-editor-screen-tabs ca-module-tabs" aria-label="<?php _p('Administration navigation'); ?>">
+	<div class="ca-editor-tabs-bar ca-module-tabs-bar">
+<?php if (count($catalogue_items)) { ?>
+		<div class="ca-editor-tab-dropdown">
+			<button type="button" class="ca-editor-tab-btn ca-editor-edit-toggle<?= $catalogue_is_active ? ' is-active' : ''; ?>" aria-expanded="false" aria-controls="caAdminCatalogueMenu">
+				<?php _p('Catalogue settings'); ?> <span class="ca-editor-tab-caret" aria-hidden="true">&#9662;</span>
+			</button>
+			<ul id="caAdminCatalogueMenu" class="ca-editor-edit-menu" hidden>
+<?php foreach ($catalogue_items as $item_html) { ?>
+				<li><?= $item_html; ?></li>
+<?php } ?>
+			</ul>
+		</div>
+<?php } ?>
+<?php if ($localization_tab) { ?>
+		<div class="ca-editor-tab-item<?= $localization_tab['active'] ? ' is-active' : ''; ?>"><?= $localization_tab['html']; ?></div>
+<?php } ?>
+<?php if ($system_config_tab) { ?>
+		<div class="ca-editor-tab-item<?= $system_config_tab['active'] ? ' is-active' : ''; ?>"><?= $system_config_tab['html']; ?></div>
+<?php } ?>
+<?php if ($maintenance_tab) { ?>
+<?php if ($maintenance_tab['sub']) { ?>
+		<div class="ca-editor-tab-dropdown">
+			<button type="button" class="ca-editor-tab-btn ca-editor-edit-toggle<?= $maintenance_tab['active'] ? ' is-active' : ''; ?>" aria-expanded="false" aria-controls="<?= $maintenance_tab['id']; ?>">
+				<?= htmlspecialchars($maintenance_tab['label'], ENT_QUOTES, 'UTF-8'); ?> <span class="ca-editor-tab-caret" aria-hidden="true">&#9662;</span>
+			</button>
+			<ul id="<?= $maintenance_tab['id']; ?>" class="ca-editor-edit-menu" hidden>
+				<?= $maintenance_tab['sub']; ?>
+			</ul>
+		</div>
+<?php } else { ?>
+		<div class="ca-editor-tab-item<?= $maintenance_tab['active'] ? ' is-active' : ''; ?>"><?= $maintenance_tab['html']; ?></div>
+<?php } ?>
+<?php } ?>
+<?php foreach ($other_tabs as $tab) { ?>
+<?php if ($tab['sub']) { ?>
+		<div class="ca-editor-tab-dropdown">
+			<button type="button" class="ca-editor-tab-btn ca-editor-edit-toggle<?= $tab['active'] ? ' is-active' : ''; ?>" aria-expanded="false" aria-controls="<?= $tab['id']; ?>">
+				<?= htmlspecialchars($tab['label'], ENT_QUOTES, 'UTF-8'); ?> <span class="ca-editor-tab-caret" aria-hidden="true">&#9662;</span>
+			</button>
+			<ul id="<?= $tab['id']; ?>" class="ca-editor-edit-menu" hidden>
+				<?= $tab['sub']; ?>
+			</ul>
+		</div>
+<?php } else { ?>
+		<div class="ca-editor-tab-item<?= $tab['active'] ? ' is-active' : ''; ?>"><?= $tab['html']; ?></div>
+<?php } ?>
+<?php } ?>
+	</div>
 </nav>
 <?php
 			}
