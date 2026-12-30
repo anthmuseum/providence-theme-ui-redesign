@@ -134,6 +134,7 @@
 					if (!$inner_html) { continue; }
 					$inner_html = $add_tab_anchor($inner_html);
 					$is_selected = (bool) preg_match('/class\s*=\s*["\'][^"\']*\bsf-menu-selected\b[^"\']*["\']/i', $inner_html);
+					$is_disabled_selected = (bool) preg_match('/class\s*=\s*["\'][^"\']*\bsf-menu-disabled-selected\b[^"\']*["\']/i', $inner_html);
 					$is_summary = (bool) preg_match('/id\s*=\s*["\']nav_summary["\']/i', $inner_html)
 						|| (bool) preg_match('/href\s*=\s*["\'][^"\']*\/Summary(?:\/|["\'])/i', $inner_html);
 					$is_log = (bool) preg_match('/id\s*=\s*["\']nav_log["\']/i', $inner_html)
@@ -147,11 +148,15 @@
 						$log_is_active = $is_selected;
 					} else {
 						$edit_items[] = $inner_html;
-						if ($is_selected) {
+						if ($is_selected || $is_disabled_selected) {
 							$edit_is_active = true;
 						}
 					}
 				}
+			}
+
+			if (!$edit_is_active && !$summary_is_active && !$log_is_active && count($edit_items)) {
+				$edit_is_active = true;
 			}
 
 			if (count($edit_items) || $summary_link || $log_link) {
