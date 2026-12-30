@@ -245,8 +245,10 @@ textarea:focus-visible {
   color: var(--ca-brand-primary);
 }
 
-/* Superfish top-level menu modernization */
-ul.sf-menu {
+/* Superfish top-level menu modernization
+ * Scoped to #navWrapper > ul.sf-menu because AppNavigation::_genSubMenu()
+ * emits class="sf-menu" on nested submenu <ul> elements too. */
+#navWrapper > ul.sf-menu {
   float: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -257,12 +259,13 @@ ul.sf-menu {
   gap: 2px;
 }
 
-ul.sf-menu li {
+#navWrapper > ul.sf-menu li {
   background: transparent !important;
   float: none !important;
+  position: relative;
 }
 
-ul.sf-menu > li > a {
+#navWrapper > ul.sf-menu > li > a {
   display: inline-flex !important;
   align-items: center !important;
   min-height: 38px !important;
@@ -276,24 +279,29 @@ ul.sf-menu > li > a {
   border: none !important;
 }
 
-ul.sf-menu > li > a:hover,
-ul.sf-menu > li.sfHover > a,
-ul.sf-menu > li.sf-menu-selected > a {
+#navWrapper > ul.sf-menu > li > a:hover,
+#navWrapper > ul.sf-menu > li.sfHover > a,
+#navWrapper > ul.sf-menu > li.is-submenu-open > a,
+#navWrapper > ul.sf-menu > li.sf-menu-selected > a {
   background-color: var(--ca-brand-soft) !important;
   color: var(--ca-brand-primary) !important;
 }
 
-ul.sf-menu ul {
+#navWrapper > ul.sf-menu ul {
   background: var(--ca-surface) !important;
   border: 1px solid var(--ca-border) !important;
   border-radius: var(--ca-radius-md) !important;
   box-shadow: var(--ca-shadow-md) !important;
   padding: var(--ca-space-1) 0 !important;
   min-width: 200px !important;
+  margin: 0 !important;
 }
 
-ul.sf-menu ul li a {
-  display: block !important;
+#navWrapper > ul.sf-menu ul li a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ca-space-2);
   padding: var(--ca-space-2) var(--ca-space-4) !important;
   color: var(--ca-text) !important;
   font-size: var(--ca-font-size-sm) !important;
@@ -301,9 +309,40 @@ ul.sf-menu ul li a {
   border: none !important;
 }
 
-ul.sf-menu ul li a:hover {
+#navWrapper > ul.sf-menu ul li a:hover,
+#navWrapper > ul.sf-menu ul li.sfHover > a,
+#navWrapper > ul.sf-menu ul li.is-submenu-open > a {
   background-color: var(--ca-brand-soft) !important;
   color: var(--ca-brand-primary) !important;
+}
+
+/* Desktop dropdown & nested flyout positioning */
+@media (min-width: 769px) {
+  #navWrapper > ul.sf-menu ul {
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    display: block !important;
+    z-index: 100000 !important;
+  }
+
+  #navWrapper > ul.sf-menu > li:hover > ul,
+  #navWrapper > ul.sf-menu > li.sfHover > ul,
+  #navWrapper > ul.sf-menu > li.is-submenu-open > ul {
+    top: 100% !important;
+    left: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #navWrapper > ul.sf-menu ul li:hover > ul,
+  #navWrapper > ul.sf-menu ul li.sfHover > ul,
+  #navWrapper > ul.sf-menu ul li.is-submenu-open > ul {
+    top: 0 !important;
+    left: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
 }
 
 /* Quick search bar in top nav */
@@ -1541,8 +1580,8 @@ ul.sf-menu li ul li a.sf-with-ul .sf-sub-indicator {
   background: none !important;
 }
 
-/* Only show a crisp CSS chevron when a submenu actually contains <li> items */
-ul.sf-menu li:has(> ul > li) > a::after {
+/* Only show a CSS chevron when a submenu actually contains <li> items */
+#navWrapper > ul.sf-menu li:has(> ul > li) > a::after {
   content: "";
   display: inline-block;
   width: 0.4em;
@@ -1552,6 +1591,15 @@ ul.sf-menu li:has(> ul > li) > a::after {
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg) translateY(-15%);
   opacity: 0.75;
+  flex: 0 0 auto;
+}
+
+/* Desktop nested flyouts open to the right, so point their chevron right */
+@media (min-width: 769px) {
+  #navWrapper > ul.sf-menu ul li:has(> ul > li) > a::after {
+    transform: rotate(-45deg);
+    margin-left: auto;
+  }
 }
 
 ul.sf-menu ul:empty {
@@ -1559,12 +1607,16 @@ ul.sf-menu ul:empty {
 }
 
 @media (max-width: 768px) {
-  ul.sf-menu li {
+  #navWrapper > ul.sf-menu li {
     float: none !important;
     width: 100% !important;
   }
 
-  ul.sf-menu ul {
+  #navWrapper > ul.sf-menu li.is-submenu-open > a::after {
+    transform: rotate(-135deg) translateY(-15%);
+  }
+
+  #navWrapper > ul.sf-menu ul {
     display: none !important;
     position: static !important;
     top: auto !important;
@@ -1580,14 +1632,13 @@ ul.sf-menu ul:empty {
     float: none !important;
   }
 
-  ul.sf-menu ul li {
+  #navWrapper > ul.sf-menu ul li {
     float: none !important;
     width: 100% !important;
   }
 
-  ul.sf-menu li.is-submenu-open > ul:has(> li),
-  ul.sf-menu li.sfHover > ul:has(> li),
-  ul.sf-menu li:focus-within > ul:has(> li) {
+  #navWrapper > ul.sf-menu li.is-submenu-open > ul:has(> li),
+  #navWrapper > ul.sf-menu li.sfHover > ul:has(> li) {
     display: flex !important;
     flex-direction: column !important;
     position: static !important;
@@ -1607,7 +1658,7 @@ ul.sf-menu ul:empty {
     background: transparent !important;
   }
 
-  ul.sf-menu ul li a.sf-with-ul {
+  #navWrapper > ul.sf-menu ul li a.sf-with-ul {
     cursor: pointer !important;
   }
 }

@@ -38,7 +38,7 @@ $window_title = strip_tags($window_title);
 		<script type="text/javascript">
 			// initialise plugins
 			jQuery(document).ready(function() {
-				jQuery('ul.sf-menu').superfish(
+				jQuery('#navWrapper > ul.sf-menu').superfish(
 					{
 						delay: 350,
 						speed: 150,

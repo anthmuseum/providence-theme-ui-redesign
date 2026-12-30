@@ -69,21 +69,39 @@
 			}
 		});
 
-		// On mobile viewports, toggle submenus on tap instead of relying on Superfish hover/animation
-		jQuery('ul.sf-menu').on('click', 'li > a', function(e) {
-			if (!window.matchMedia || !window.matchMedia('(max-width: 768px)').matches) {
-				return;
-			}
-			var $li = jQuery(this).parent('li');
+		// Toggle submenus on tap (mobile) and when clicking "#" parent items (desktop).
+		// Scoped to #navWrapper > ul.sf-menu because AppNavigation::_genSubMenu() reuses class="sf-menu" on nested <ul>s.
+		var $topMenu = jQuery('#navWrapper > ul.sf-menu');
+		$topMenu.on('click', 'li > a', function(e) {
+			var $link = jQuery(this);
+			var $li = $link.parent('li');
 			var $submenu = $li.children('ul');
-			if ($submenu.length && $submenu.children('li').length) {
+			var hasSubmenu = $submenu.length && $submenu.children('li').length > 0;
+			var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+			var isHashLink = ($link.attr('href') || '').trim() === '#';
+
+			if (hasSubmenu && (isMobile || isHashLink)) {
 				e.preventDefault();
 				e.stopPropagation();
 				var willOpen = !$li.hasClass('is-submenu-open');
-				$li.siblings('li.is-submenu-open').removeClass('is-submenu-open sfHover');
+				$li.siblings('li.is-submenu-open').removeClass('is-submenu-open sfHover').find('li.is-submenu-open').removeClass('is-submenu-open sfHover');
 				$li.toggleClass('is-submenu-open', willOpen);
 				$li.toggleClass('sfHover', willOpen);
-				$submenu.stop(true, true).removeAttr('style');
+				if (isMobile) {
+					$submenu.stop(true, true).removeAttr('style');
+				}
+			}
+		});
+
+		jQuery(document).on('click', function(e) {
+			if (!jQuery(e.target).closest('#navWrapper > ul.sf-menu').length) {
+				$topMenu.find('li.is-submenu-open').removeClass('is-submenu-open sfHover');
+			}
+		});
+
+		jQuery(document).on('keydown', function(e) {
+			if (e.key === 'Escape') {
+				$topMenu.find('li.is-submenu-open').removeClass('is-submenu-open sfHover');
 			}
 		});
 	});
