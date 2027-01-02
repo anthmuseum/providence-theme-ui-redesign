@@ -26,6 +26,10 @@ $window_title = strip_tags($window_title);
 	print AssetLoadManager::getLoadHTML($this->request, ['outputTarget' => 'header']);
 	print MetaTagManager::getHTML();
 
+	print "<link rel='preconnect' href='https://fonts.googleapis.com' />\n";
+	print "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />\n";
+	print "<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Jost:ital,wght@0,300..700;1,300..700&display=swap' />\n";
+
 	if ($tokens_css_url_path = $this->request->getUrlPathForThemeFile("css/tokens.css")) {
 		$tokens_ver = ($p = $this->request->getDirectoryPathForThemeFile("css/tokens.css")) ? @filemtime($p) : time();
 		print "<link rel='stylesheet' href='{$tokens_css_url_path}?v={$tokens_ver}' type='text/css' media='screen' />\n";

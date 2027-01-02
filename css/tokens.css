@@ -36,13 +36,25 @@
 
   /* --- Status Colours (WCAG AA on light surfaces) --- */
   --ca-success: #1b6b3a;
+  --ca-success-soft: #e9f5ee;
+  --ca-success-soft-border: #b7dec7;
   --ca-warning: #8a5300;
   --ca-danger: #9b172e;
   --ca-info: #1b4f72;
 
-  /* --- Typography Scale --- */
-  --ca-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* --- Typography Scale (UWinnipeg Brand Identity: Avenir Next + Garamond) ---
+   * Avenir Next and Adobe Garamond are commercial/licensed fonts.
+   * Licensed sources:
+   *   Avenir Next:    https://www.linotype.com/family/avenir-next
+   *   Adobe Garamond: https://fonts.adobe.com/fonts/adobe-garamond
+   * Open-source webfont downloads (SIL OFL / Google Fonts):
+   *   EB Garamond:    https://fonts.google.com/specimen/EB+Garamond
+   *   Jost (Avenir-inspired fallback): https://fonts.google.com/specimen/Jost
+   * To self-host licensed .woff2 files, place them in fonts/ and add @font-face rules.
+   */
+  --ca-font-sans: "Avenir Next", "Avenir Next LT Pro", Avenir, "Jost", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ca-font-display: var(--ca-font-sans);
+  --ca-font-serif: "EB Garamond", "Adobe Garamond Pro", Garamond, Georgia, "Times New Roman", serif;
   --ca-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --ca-font-size-xs: 1rem;       /* Floor: no text smaller than 1rem */
