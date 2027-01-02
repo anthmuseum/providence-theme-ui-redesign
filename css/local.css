@@ -3702,3 +3702,312 @@ div.bundleContainer > .caAddLabelButton a i {
   border: 1px dashed var(--ca-border-strong);
   border-radius: var(--ca-radius-sm);
 }
+
+/* --- Site Page Content Log & Diffs (themes/ui-redesign/views/manage/site_pages/log_html.php) --- */
+.uw-site-log {
+  font-family: var(--ca-font-sans);
+  color: var(--ca-text);
+}
+
+.uw-log-section {
+  margin-bottom: var(--ca-space-6);
+}
+
+.uw-log-heading {
+  margin: 0 0 var(--ca-space-3) 0;
+  padding-bottom: var(--ca-space-2);
+  border-bottom: 1px solid var(--ca-border);
+  font-family: var(--ca-font-display);
+  font-size: var(--ca-font-size-lg);
+  font-weight: 700;
+  color: var(--ca-text);
+}
+
+.uw-log-empty {
+  padding: var(--ca-space-4);
+  background: var(--ca-surface-alt);
+  border: 1px dashed var(--ca-border-strong);
+  border-radius: var(--ca-radius-sm);
+  color: var(--ca-text-muted);
+  font-size: var(--ca-font-size-sm);
+}
+
+.uw-log-revisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ca-space-3);
+}
+
+.uw-log-rev {
+  background: var(--ca-surface);
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius-md);
+  box-shadow: var(--ca-shadow-sm);
+  overflow: hidden;
+}
+
+.uw-log-rev-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ca-space-3);
+  padding: var(--ca-space-3) var(--ca-space-4);
+  background: var(--ca-surface-alt);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--ca-font-size-sm);
+}
+
+.uw-log-rev-summary:hover {
+  background: var(--ca-surface-hover);
+}
+
+.uw-log-rev[open] .uw-log-rev-summary {
+  border-bottom: 1px solid var(--ca-border);
+}
+
+.uw-log-rev-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ca-space-3);
+}
+
+.uw-log-rev-date {
+  font-family: var(--ca-font-mono);
+  font-size: var(--ca-font-size-sm);
+  color: var(--ca-text);
+}
+
+.uw-log-rev-user {
+  color: var(--ca-text-muted);
+  font-size: var(--ca-font-size-sm);
+}
+
+.uw-log-badge {
+  display: inline-block;
+  padding: 2px var(--ca-space-2);
+  border-radius: var(--ca-radius-sm);
+  font-size: var(--ca-font-size-xs);
+  font-weight: 600;
+}
+
+.uw-log-badge--init {
+  background: var(--ca-brand-soft);
+  color: var(--ca-brand-primary);
+  border: 1px solid var(--ca-brand-soft-border);
+}
+
+.uw-log-rev-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ca-space-2);
+  font-family: var(--ca-font-mono);
+  font-size: var(--ca-font-size-xs);
+  font-weight: 700;
+}
+
+.uw-log-stat--add {
+  color: var(--ca-success);
+}
+
+.uw-log-stat--del {
+  color: var(--ca-danger);
+}
+
+.uw-log-rev-body {
+  padding: var(--ca-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ca-space-4);
+}
+
+.uw-log-field-label {
+  margin-bottom: var(--ca-space-2);
+  font-size: var(--ca-font-size-sm);
+  font-weight: 700;
+  color: var(--ca-text-muted);
+}
+
+.uw-log-diff {
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius-sm);
+  overflow-x: auto;
+  font-family: var(--ca-font-mono);
+  font-size: var(--ca-font-size-sm);
+  line-height: var(--ca-line-height);
+  background: var(--ca-surface);
+}
+
+.uw-log-diff-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ca-space-2);
+  padding: 2px var(--ca-space-3);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.uw-log-diff-sig {
+  flex: 0 0 1rem;
+  user-select: none;
+  font-weight: 700;
+  text-align: center;
+}
+
+.uw-log-diff-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.uw-log-diff-line--add {
+  background: var(--ca-success-soft);
+  color: var(--ca-success);
+}
+
+.uw-log-diff-line--del {
+  background: var(--ca-brand-soft);
+  color: var(--ca-danger);
+}
+
+.uw-log-diff-line--ctx {
+  color: var(--ca-text-muted);
+}
+
+.uw-log-diff-line--gap {
+  justify-content: center;
+  color: var(--ca-text-muted);
+  background: var(--ca-surface-alt);
+  border-top: 1px solid var(--ca-border);
+  border-bottom: 1px solid var(--ca-border);
+  font-style: italic;
+}
+
+/* --- Global Change Log Filter Bar & Pagination --- */
+.uw-log-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ca-space-3);
+  margin-bottom: var(--ca-space-4);
+  padding: var(--ca-space-3) var(--ca-space-4);
+  background: var(--ca-surface-alt);
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius-md);
+}
+
+.uw-log-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ca-space-1);
+  flex: 1 1 150px;
+  min-width: 140px;
+}
+
+.uw-log-filter-field label {
+  font-size: var(--ca-font-size-xs);
+  font-weight: 600;
+  color: var(--ca-text-muted);
+}
+
+.uw-log-filter-field select,
+.uw-log-filter-field input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 36px;
+}
+
+.uw-log-filter-actions {
+  flex: 0 0 auto;
+  min-width: auto;
+}
+
+.uw-log-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ca-space-3);
+  margin-bottom: var(--ca-space-4);
+}
+
+.uw-log-quick-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--ca-space-2);
+  font-size: var(--ca-font-size-sm);
+  color: var(--ca-text-muted);
+}
+
+.uw-log-quick-filter input[type="text"] {
+  min-width: 220px;
+  min-height: 34px;
+  padding: var(--ca-space-1) var(--ca-space-3);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-sm);
+  background: var(--ca-surface);
+  color: var(--ca-text);
+  font-size: var(--ca-font-size-sm);
+}
+
+.uw-log-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--ca-space-2);
+}
+
+.uw-log-page-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: var(--ca-space-1) var(--ca-space-3);
+  border: 1px solid var(--ca-border-strong);
+  border-radius: var(--ca-radius-sm);
+  background: var(--ca-surface);
+  color: var(--ca-text) !important;
+  font-size: var(--ca-font-size-sm);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.uw-log-page-btn:hover,
+.uw-log-page-btn:focus {
+  background: var(--ca-brand-soft);
+  border-color: var(--ca-brand-primary);
+  color: var(--ca-brand-primary) !important;
+}
+
+.uw-log-badge--add {
+  background: var(--ca-success-soft);
+  color: var(--ca-success);
+  border: 1px solid var(--ca-success-soft-border);
+}
+
+.uw-log-badge--del {
+  background: var(--ca-brand-soft);
+  color: var(--ca-danger);
+  border: 1px solid var(--ca-brand-soft-border);
+}
+
+.uw-log-badge--edit {
+  background: var(--ca-surface);
+  color: var(--ca-text);
+  border: 1px solid var(--ca-border-strong);
+}
+
+.uw-log-badge--type {
+  background: var(--ca-surface);
+  color: var(--ca-text-muted);
+  border: 1px solid var(--ca-border);
+}
+
+.uw-global-log-subject a {
+  font-weight: 600;
+  color: var(--ca-brand-primary);
+  text-decoration: none;
+}
+
+.uw-global-log-subject a:hover {
+  text-decoration: underline;
+}
