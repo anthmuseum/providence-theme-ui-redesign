@@ -167,6 +167,26 @@
 			});
 		}, 0);
 
+		// Disable bundle collapsing across all editors in this theme (toggle buttons
+		// and previews are hidden in local.css, so every bundle must stay open).
+		if (window.caBundleVisibilityManager) {
+			if (typeof window.caBundleVisibilityManager.open === 'function') {
+				window.caBundleVisibilityManager.open();
+			}
+			window.caBundleVisibilityManager.close = function() { return false; };
+			window.caBundleVisibilityManager.setAll = function() {
+				if (typeof this.open === 'function') {
+					this.open();
+				}
+			};
+			if (typeof window.caBundleVisibilityManager.registerBundle === 'function') {
+				var origRegisterBundle = window.caBundleVisibilityManager.registerBundle;
+				window.caBundleVisibilityManager.registerBundle = function(id) {
+					return origRegisterBundle.call(this, id, 'open');
+				};
+			}
+		}
+
 		// Auto-expand and shrink textareas to fit their content without scrollbars.
 		// Uses native CSS `field-sizing: content` where supported, with a JS fallback
 		// for browsers without support (e.g. Firefox).
@@ -268,6 +288,14 @@
 			var caUpdateAddButton = function($container) {
 				var $addBtn = $container.children('.caAddItemButton, .caAddLabelButton');
 				if (!$addBtn.length) { return; }
+				// Never hide the Add button when no form rows are currently rendered
+				// (e.g. bundles with showEmptyFormsOnLoad: 0 such as User/Group access).
+				var $list = $container.find('.caItemList, .caLabelList');
+				var hasVisibleRows = $list.length > 0 && $list.children(':visible').length > 0;
+				if (!hasVisibleRows) {
+					$addBtn.removeClass('ca-add-hidden');
+					return;
+				}
 				$addBtn.toggleClass('ca-add-hidden', !caBundleHasValue($container));
 			};
 
@@ -284,7 +312,7 @@
 				caUpdateAddButton(jQuery(this));
 			});
 
-			jQuery(document).on('click', caEditorFormSelector + ' .caDeleteItemButton, ' + caEditorFormSelector + ' .caDeleteLabelButton', function() {
+			jQuery(document).on('click', caEditorFormSelector + ' .caAddItemButton, ' + caEditorFormSelector + ' .caAddLabelButton, ' + caEditorFormSelector + ' .caDeleteItemButton, ' + caEditorFormSelector + ' .caDeleteLabelButton', function() {
 				var $container = jQuery(this).closest('div.bundleContainer');
 				setTimeout(function() {
 					caUpdateAddButton($container);
